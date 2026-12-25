@@ -1,0 +1,18 @@
+{
+  "name": "@bimwarp/react-native-jsi",
+  "version": "1.0.0",
+  "description": "Zero-Copy Hermes C++ JSI HostObject binding for Bimwarp Pure-Rust CAD & BIM SDK (zero JSON bridge overhead).",
+  "main": "index.ts",
+  "types": "index.ts",
+  "license": "SEE LICENSE IN ../../LICENSE-COMMERCIAL.md",
+  "homepage": "https://bimwarp.com/docs#platform-react-native",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bimwarp/bimwarp-sdk.git",
+    "directory": "bindings/react-native"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-native": ">=0.73.0"
+  }
+}

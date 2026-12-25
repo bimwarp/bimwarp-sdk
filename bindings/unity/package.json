@@ -1,0 +1,14 @@
+{
+  "name": "com.bimwarp.sdk",
+  "version": "1.0.0",
+  "displayName": "Bimwarp Pure-Rust BIM & CAD SDK",
+  "description": "Zero-dependency Pure-Rust native plugin for loading 16+ BIM & CAD formats (RVT, NWD, IFC, DWG, Civil 3D, STEP, IGES, Rhino, SketchUp) directly into Unity with air-gapped Ed25519 licensing.",
+  "unity": "2022.3",
+  "author": {
+    "name": "Bimwarp",
+    "email": "hi@bimwarp.com",
+    "url": "https://bimwarp.com"
+  },
+  "licensesUrl": "https://bimwarp.com/docs",
+  "keywords": ["bim", "cad", "revit", "ifc", "dwg", "step", "digital-twin", "rust"]
+}
