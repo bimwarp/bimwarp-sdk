@@ -1,0 +1,55 @@
+name: Publish Bimwarp SDK Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download signed release binaries from Bimwarp R2 CDN
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          mkdir -p dist
+          BASE="https://dl.bimwarp.com/${TAG}"
+          for f in \
+            SHA256SUMS.txt \
+            bimwarp-cdn.js \
+            bimwarp-loader.js \
+            install.sh \
+            bimwarp-sdk-${TAG}-android-arm64-v8a-gradle.tar.gz \
+            bimwarp-sdk-${TAG}-android-multiabi-gradle.tar.gz \
+            bimwarp-sdk-${TAG}-ios-arm64.tar.gz \
+            bimwarp-sdk-${TAG}-ios-xcframework.tar.gz \
+            bimwarp-sdk-${TAG}-linux-x86_64.tar.gz \
+            bimwarp-sdk-${TAG}-macos-arm64.tar.gz \
+            bimwarp-sdk-${TAG}-macos-universal.tar.gz \
+            bimwarp-sdk-${TAG}-windows-arm64.zip \
+            bimwarp-sdk-${TAG}-windows-x86_64.zip; do
+            echo "Fetching $BASE/$f"
+            curl -fsSL "$BASE/$f" -o "dist/$f"
+          done
+          ls -lh dist/
+
+      - name: Publish GitHub Release as github-actions[bot]
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          gh release delete "$TAG" --cleanup-tag -y 2>/dev/null || true
+          gh release create "$TAG" dist/* \
+            --title "Bimwarp SDK ${TAG} (Hardened Multi-Platform Release)" \
+            --notes "Hardened, stripped, fat-LTO, symbol-whitelisted (27 public C-ABI + JNI symbols) commercial SDK binaries with strict default-deny Ed25519 BWLIC-v2 offline licensing. Activate a 60-day trial or enterprise key at https://bimwarp.com/portal." \
+            --latest

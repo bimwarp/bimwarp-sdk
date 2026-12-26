@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bimwarp-sdk"
+version = "1.0.0"
+description = "Pure-Rust Multi-Platform CAD & BIM SDK (16+ formats, zero-copy sink hooks, air-gapped Ed25519 licensing)."
+requires-python = ">=3.9"
+authors = [{ name = "Bimwarp Team", email = "hi@bimwarp.com" }]
+
+[tool.setuptools]
+py-modules = ["bimwarp_sdk"]
+
+[project.urls]
+Homepage = "https://bimwarp.com"
+Documentation = "https://bimwarp.com/docs"
+Repository = "https://github.com/bimwarp/bimwarp-sdk"
