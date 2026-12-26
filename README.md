@@ -1,11 +1,32 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Bimwarp Pure-Rust Multi-Platform BIM & CAD SDK" width="100%" />
+  <a href="https://bimwarp.com">
+    <img src="assets/logo.png" alt="Bimwarp" width="68" />
+  </a>
 </p>
 
-<h1 align="center">Bimwarp Multi-Platform BIM &amp; CAD SDK (v1.0.0)</h1>
+<h1 align="center">Bimwarp Pure-Rust BIM & CAD SDK</h1>
 
 <p align="center">
-  <strong>One Compact Pure-Rust Engine. 16+ Native BIM &amp; CAD Formats. Zero-Copy Custom Hooks. Toggleable Responsive UI &amp; Air-Gapped Ed25519 Licensing.</strong>
+  <strong>One ~7-11 MB Pure-Rust Engine. 16+ Native BIM & CAD Formats. 14 Language Bindings. Zero Cloud Lock-In. Save 80%+ TCO.</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/bimwarp/bimwarp-sdk/releases/latest"><img src="https://img.shields.io/github/v/release/bimwarp/bimwarp-sdk?style=flat-square&color=0071e3&label=Release" alt="Release" /></a>
+  <a href="https://bimwarp.com"><img src="https://img.shields.io/badge/Formats-16%2B%20Native%20BIM%20%26%20CAD-0f766e?style=flat-square" alt="16+ Formats" /></a>
+  <a href="https://bimwarp.com/docs"><img src="https://img.shields.io/badge/Bindings-14%20Languages-1d4ed8?style=flat-square" alt="14 Bindings" /></a>
+  <a href="https://bimwarp.com"><img src="https://img.shields.io/badge/Engine-Pure%20Rust%20(~7--11%20MB)-1d1d1f?style=flat-square" alt="Pure Rust" /></a>
+  <a href="https://bimwarp.com/portal"><img src="https://img.shields.io/badge/Licensing-Air--Gapped%20Ed25519-059669?style=flat-square" alt="Air-Gapped" /></a>
+  <a href="https://bimwarp.com/portal"><img src="https://img.shields.io/badge/Free%20Trial-60%20Days%20(%240)-2563eb?style=flat-square" alt="60-Day Free Trial" /></a>
+  <a href="https://bimwarp.com/#download"><img src="https://img.shields.io/badge/Desktop%20Viewer-100%25%20Free-10b981?style=flat-square" alt="Free Viewer" /></a>
+</p>
+
+<p align="center">
+  <a href="https://bimwarp.com"><strong>Website</strong></a> |
+  <a href="https://bimwarp.com/#download"><strong>Free Desktop & Web Viewer</strong></a> |
+  <a href="https://bimwarp.com/viewer?tour=1"><strong>Live 3D Demo</strong></a> |
+  <a href="https://bimwarp.com/portal"><strong>60-Day Free Trial</strong></a> |
+  <a href="https://bimwarp.com/docs"><strong>Docs</strong></a> |
+  <a href="./examples/"><strong>10 Sample Projects</strong></a>
 </p>
 
 <p align="center">
@@ -21,31 +42,71 @@
   <a href="README-ar.md">العربية</a>
 </p>
 
----
+<p align="center">
+  <a href="https://bimwarp.com">
+    <img src="assets/hero-banner.png" alt="Bimwarp Pure-Rust BIM & CAD SDK" width="100%" />
+  </a>
+</p>
 
-## Why Engineering Teams Choose Bimwarp
-
-Traditional CAD and BIM interoperability toolkits rely on multi-hundred-megabyte legacy C++ DLLs, expensive per-format add-on contracts, cloud token lock-in, and fragile license daemons. **Bimwarp** replaces that stack with **one compact (~7–11 MB), memory-safe Pure-Rust binary** and a stable **C-ABI v1** surface:
-
-- **16+ Native BIM, CAD, Civil, MCAD & LiDAR Formats** parsed natively with zero desktop CAD software required.
-- **14 Language & Platform Bindings:** C, C++, C#/.NET, Unity, Python, Go, Swift (macOS/iOS/VisionOS), Kotlin/Java JNI (Android/JVM), Flutter/Dart FFI, JavaScript CDN, TypeScript/React, **React Native Zero-Copy JSI**, Delphi / Free Pascal, and Borland C.
-- **Toggleable Responsive UI + 100% Custom Component Freedom:** Ship with Bimwarp's responsive default Studio UI (`uiMode: "studio"`), toggle individual panels/toolbars via `uiVisibility`, or switch to zero-chrome `uiMode: "headless"` to build 100% bespoke UI backed by complete typed events.
-- **Full Custom Context Menu API:** Add, edit, remove, or replace context menu items at exact positions (`start`, `end`, `index`, `before:<id>`, `after:<id>`) across Web, Android, and iOS.
-- **Thorough Custom Localization:** 10 built-in locales plus runtime `customStrings` overrides and O(1) BLAKE3-cached `.bwdict` binary dictionaries (`< 100 µs` load).
-- **Zero-Copy Custom Output Sink Hooks (`BwOutputSinkV1`):** Stream vertex, normal, index, PBR material, 2D sheet, and BIM property pointers directly into your own file format, game engine, or database.
-- **100% Air-Gapped Offline Licensing (`BWLIC-v2`) & Graceful Suspension Notices:** Hardware-bound Ed25519 signatures with optional signed online status checks (`BWSTAT-v1`) that render a polite branded lock notice on app restart if a license is suspended, never a crash or cryptic error code.
+> **Why pay six-figure per-format C++ contracts or per-token cloud taxes?** Claim a **60-day full-featured evaluation key (`BWLIC-v2`) with zero credit card** at [bimwarp.com/portal](https://bimwarp.com/portal) and parse your first `.rvt`, `.nwd`, `.ifc`, or `.dwg` in under 60 seconds.
 
 ---
 
-## Verified 1-Command Public Installers
+## Why Engineering Teams Switch in 1 Afternoon
 
-Every command below is tested directly against this public repository and GitHub Releases (`v1.0.0`) with mandatory SHA-256 verification:
+| Capability | Bimwarp SDK v1.0 | Legacy C++ Toolkits | Cloud-Locked APIs |
+| :--- | :--- | :--- | :--- |
+| Binary Footprint | **~7-11 MB (Single Rust Lib)** | 300-800 MB DLLs | Cloud upload required |
+| 16+ Native Formats | **All Included (0 Add-On Fees)** | Billed per format | Per-job token tax |
+| Cloud / Data Privacy | **100% Local & Air-Gapped** | License daemon / dongle | Forced third-party cloud |
+| Mobile, Unity & Web | **14 Native Bindings (JSI/FFI/WASM)** | Desktop-heavy / fragmented | Web-only thin viewers |
+| Zero-Copy Engine Hooks | **`BwOutputSinkV1` Direct Pointers** | Heavy intermediate copies | Proprietary cloud format |
+| Total Cost of Ownership | **Save 80%+ TCO (0% Royalty)** | $25K-$150K+/yr + royalties | Unpredictable usage bills |
 
-### macOS (Apple Silicon) & Linux (`x86_64`) Native C-ABI SDK
+---
+
+## 16+ Native BIM, CAD, Civil, MCAD & LiDAR Formats
+
+| Domain | Supported Format Icons | What Bimwarp Extracts Natively |
+| :--- | :--- | :--- |
+| **BIM Models** | <img src="assets/formats/rvt.svg" alt="RVT" height="22" align="absmiddle" /> <img src="assets/formats/rfa.svg" alt="RFA" height="22" align="absmiddle" /> <img src="assets/formats/nwd.svg" alt="NWD" height="22" align="absmiddle" /> <img src="assets/formats/nwc.svg" alt="NWC" height="22" align="absmiddle" /> <img src="assets/formats/ifc.svg" alt="IFC" height="22" align="absmiddle" /> | 3D B-Rep geometry, families, spatial hierarchy, levels, PBR materials, full BIM properties & 2D sheets |
+| **2D/3D CAD & Civil** | <img src="assets/formats/dwg.svg" alt="DWG" height="22" align="absmiddle" /> <img src="assets/formats/dxf.svg" alt="DXF" height="22" align="absmiddle" /> <img src="assets/formats/xml.svg" alt="XML" height="22" align="absmiddle" /> <img src="assets/formats/dgn.svg" alt="DGN" height="22" align="absmiddle" /> | Vector polylines, hatches, blocks, layouts, Civil 3D corridors, LandXML alignments & infrastructure surfaces |
+| **MCAD & 3D Mesh** | <img src="assets/formats/step.svg" alt="STEP" height="22" align="absmiddle" /> <img src="assets/formats/iges.svg" alt="IGES" height="22" align="absmiddle" /> <img src="assets/formats/3dm.svg" alt="3DM" height="22" align="absmiddle" /> <img src="assets/formats/skp.svg" alt="SKP" height="22" align="absmiddle" /> <img src="assets/formats/jt.svg" alt="JT" height="22" align="absmiddle" /> <img src="assets/formats/glb.svg" alt="GLB" height="22" align="absmiddle" /> <img src="assets/formats/usdz.svg" alt="USDZ" height="22" align="absmiddle" /> | Exact NURBS/B-Rep solids, assembly trees, architectural models, glTF 2.0 & Apple USDZ pipelines |
+| **LiDAR Point Clouds** | <img src="assets/formats/las.svg" alt="LAS" height="22" align="absmiddle" /> <img src="assets/formats/e57.svg" alt="E57" height="22" align="absmiddle" /> | Multi-million-point RGB/intensity clouds with spatial indexing and out-of-core streaming |
+
+---
+
+## Everything Shipped & Production-Ready Today
+
+- **Zero-Copy Custom Output Sink Hooks (`BwOutputSinkV1`):** Stream vertex, normal, UV, B-Rep edge, triangle index, PBR material, 2D sheet, and BIM property pointers directly into your own database, file format, or game engine.
+- **14 Language & Platform Bindings:** C99/C11, C++17, C#/.NET 8, Unity (Mono/IL2CPP), Python (`ctypes`), Go (`cgo`), Swift (macOS/iOS/VisionOS), Kotlin/Java JNI (Android/JVM), Flutter (`dart:ffi`), Vanilla JS CDN, TypeScript/React, **React Native Zero-Copy JSI**, Delphi/Pascal, and Borland C.
+- **Toggleable Responsive UI + 100% Headless Freedom:** Ship instantly with Bimwarp's Studio UI (`uiMode: "studio"`), toggle any toolbar/panel (`uiVisibility`), or go `uiMode: "headless"` for a 100% custom UI.
+- **Full Context Menu & 10-Language `.bwdict` Localization:** Insert/remove context menu actions (`start`, `end`, `before:<id>`, `after:<id>`) and override UI copy live with O(1) BLAKE3-cached dictionaries (`< 100 us`).
+- **100% Air-Gapped Ed25519 Licensing (`BWLIC-v2`) & Graceful `BWSTAT-v1`:** Offline hardware-bound activation for defense/VPC clusters plus polite branded license status notices for online apps.
+- **Built-in 16-Tool AI / MCP Server & Annual Format SLA:** Connect AI coding/BIM agents safely over local MCP or approval-gated tunnels, backed by guaranteed annual CAD/BIM version updates.
+
+---
+
+## 100% Free Multi-Platform Viewer & Ecosystem
+
+Want to test Bimwarp on your own multi-GB `.rvt`, `.nwd`, `.ifc`, or `.dwg` models right now before writing a single line of code? Try the official **[bimwarp.com](https://bimwarp.com)** platform and our **100% Free Forever Viewer**:
+
+| Product | Direct Access | Highlights |
+| :--- | :--- | :--- |
+| **Web 3D & 2D Studio** | [bimwarp.com/viewer](https://bimwarp.com/viewer?tour=1) | Instant browser viewer (WebGL2 + Rust WASM), 0 install, guided interactive tour |
+| **macOS Native Viewer** | [Download macOS (.dmg)](https://bimwarp.com/#download) | 12.9 MB Apple Silicon & 14.6 MB Intel, Pure-Rust Apple Metal (0 WebView, 100% offline) |
+| **Windows Native Viewer** | [Download Windows (.zip / .exe)](https://bimwarp.com/#download) | 13.4 MB Portable instant launch (0 CMD popups, optional in-app installer, 100% offline) |
+| **Customer Console & Docs** | [bimwarp.com/portal](https://bimwarp.com/portal) / [Docs](https://bimwarp.com/docs) | Self-serve 60-day trial keys, Air-Gapped activator, VAT billing & 1,990+ technical FAQs |
+
+---
+
+## 60-Second Verified Quickstarts
+
+### macOS (Apple Silicon / Intel) & Linux (`x86_64`)
 ```bash
 curl -fsSL https://raw.githubusercontent.com/bimwarp/bimwarp-sdk/main/install.sh | bash
 ```
-Or pin a target explicitly (`macos-arm64`, `macos-universal`, `linux-x86_64`, `android-arm64-v8a-gradle`, `android-multiabi-gradle`, `ios-arm64`, `ios-xcframework`):
+Or target a specific platform (`macos-arm64`, `macos-universal`, `linux-x86_64`, `android-arm64-v8a-gradle`, `android-multiabi-gradle`, `ios-arm64`, `ios-xcframework`):
 ```bash
 BIMWARP_TARGET=macos-universal BIMWARP_DEST=./bimwarp-sdk \
   curl -fsSL https://raw.githubusercontent.com/bimwarp/bimwarp-sdk/main/install.sh | bash
@@ -53,22 +114,13 @@ BIMWARP_TARGET=macos-universal BIMWARP_DEST=./bimwarp-sdk \
 
 ### Windows (`x86_64` & `ARM64` MSVC)
 ```powershell
-# Windows x86_64
 Invoke-WebRequest -Uri "https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.0.0/bimwarp-sdk-v1.0.0-windows-x86_64.zip" -OutFile "bimwarp-sdk-win64.zip"
 Expand-Archive -Path "bimwarp-sdk-win64.zip" -DestinationPath ".\bimwarp-sdk" -Force
-
-# Windows ARM64 (Snapdragon X / Win11 ARM)
-Invoke-WebRequest -Uri "https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.0.0/bimwarp-sdk-v1.0.0-windows-arm64.zip" -OutFile "bimwarp-sdk-win-arm64.zip"
-Expand-Archive -Path "bimwarp-sdk-win-arm64.zip" -DestinationPath ".\bimwarp-sdk" -Force
 ```
 
-### Python (`pip` Direct from GitHub)
+### Python (`pip`) & Go (`go get`)
 ```bash
 pip install "git+https://github.com/bimwarp/bimwarp-sdk.git@main#subdirectory=bindings/python"
-```
-
-### Go (`go get` Direct from GitHub)
-```bash
 go get github.com/bimwarp/bimwarp-sdk/bindings/go@main
 ```
 
@@ -82,73 +134,66 @@ go get github.com/bimwarp/bimwarp-sdk/bindings/go@main
     embedToken: window.__SERVER_MINTED_EMBED_TOKEN__,
     uiMode: "studio", // or "headless" for 100% custom UI
     locale: "en",
-    customStrings: { en: { "ctx.zoomTo": "Focus Element" } },
+    customStrings: { "en": { "ctx.zoomTo": "Focus Element" } },
     contextMenu: {
       add: [{ item: { id: "create-rfi", label: "Create RFI" }, position: { at: "before", targetId: "hide-object" } }],
       remove: ["toggle-ghost"],
     },
     onSelection: (sel) => console.log("Selected:", sel),
-    onContextMenuAction: (ev) => console.log("Menu action:", ev),
-    onLicenseStatusChange: (notice) => console.log("License status:", notice),
+    onLicenseStatusChange: (notice) => console.log("License:", notice),
   });
 </script>
 ```
 
-### Unity (Package Manager Git URL)
-Add this Git URL in **Unity Package Manager > Add package from git URL**:
-```text
-https://github.com/bimwarp/bimwarp-sdk.git?path=/bindings/unity
-```
+---
 
-### Android (Kotlin JNI + UI Kit) & iOS (Swift + XCFramework)
-- **Android:** Download `bimwarp-sdk-v1.0.0-android-multiabi-gradle.tar.gz` from Releases and include [`bindings/android/`](bindings/android/) (`BimwarpSdk.kt` + `BimwarpUIConfig.kt`).
-- **iOS / macOS / VisionOS:** Download `bimwarp-sdk-v1.0.0-ios-xcframework.tar.gz` from Releases and include [`bindings/swift/`](bindings/swift/) (`BimwarpSDK.swift` + `BimwarpUIConfig.swift`).
+## 10 Ready-to-Run Sample Projects (`examples/`)
+
+Clone this repository and run real tested starter projects across desktop, server, web, and physical mobile devices (all scrubbed of secrets and bound strictly to public ABI v1):
+
+| Sample Project | Stack | What It Demonstrates |
+| :--- | :--- | :--- |
+| [`examples/web-cdn`](./examples/web-cdn/) | `HTML / JS CDN` | Zero-bundler 3D viewer, `studio`/`headless` UI toggle, custom Context Menu & i18n |
+| [`examples/python-cli`](./examples/python-cli/) | `Python 3.9+ (`ctypes`)` | Convert `.rvt`/`.nwd`/`.ifc`/`.dwg`, zero-copy mesh streaming & property search |
+| [`examples/go-server`](./examples/go-server/) | `Go (`cgo`)` | High-throughput 100% offline air-gapped server conversion worker |
+| [`examples/csharp-dotnet`](./examples/csharp-dotnet/) | `C# / .NET 8` | Native P/Invoke conversion & `BWREQ-v2` hardware activation token |
+| [`examples/c-zerocopy-hook`](./examples/c-zerocopy-hook/) | `C99 / C11` | `BwOutputSinkV1` zero-copy pointers straight into custom engine or DB |
+| [`examples/flutter`](./examples/flutter/) | `Flutter / Dart FFI` | Direct `dart:ffi` native mobile & desktop integration (0 MethodChannel overhead) |
+| [`examples/react-native`](./examples/react-native/) | `React Native JSI` | Zero-copy `ArrayBuffer` geometry streaming over Hermes JSI |
+| [`examples/unity`](./examples/unity/) | `Unity C# (IL2CPP/Mono)` | Native plugin loader for Digital Twin & AEC Unity scenes |
+| [`examples/mobile-ios`](./examples/mobile-ios/) | `iOS Swift (SceneKit/Metal)` | Full tested iPhone/iPad viewer with multi-touch, ViewCube, Inspector & Settings |
+| [`examples/mobile-android`](./examples/mobile-android/) | `Android (OpenGL ES / JNI)` | Full tested ARM64 Android viewer with multi-touch, ViewCube, Inspector & Settings |
 
 ---
 
-## Supported Native Formats (16+)
+## Transparent Pricing & 60-Day Free Trial
 
-| Category | Formats | Extensions | Highlights |
-| :--- | :--- | :--- | :--- |
-| **BIM Authoring** | Revit, Navisworks, OpenBIM IFC | `.rvt`, `.rfa`, `.nwd`, `.nwc`, `.ifc` | Native B-Rep/mesh extraction, IFC2x3 / IFC4 / IFC4X3, full Psets, levels, viewpoints, 4+ GB HLOD streaming |
-| **2D / 3D CAD & Civil** | AutoCAD, Civil 3D, LandXML, MicroStation | `.dwg`, `.dxf`, `.xml`, `.dgn` | 2D sheets & modelspace separation, SHX/Unicode fonts, Civil 3D corridors/TIN surfaces, DGN V7/V8 |
-| **MCAD & NURBS** | STEP, IGES, Rhino 3DM, SketchUp, JT | `.stp`, `.step`, `.igs`, `.iges`, `.3dm`, `.skp`, `.jt` | AP203/AP214/AP242 UV-trimmed NURBS CDT, IGES Type 144 trimming, Rhino v6/v7/v8 meshes |
-| **3D Mesh & LiDAR** | glTF, USD, COLLADA, OBJ, STL, PLY, Point Clouds | `.glb`, `.gltf`, `.usdz`, `.dae`, `.obj`, `.stl`, `.ply`, `.las`, `.laz`, `.e57` | PBR materials, embedded/external textures, octree streaming for large LiDAR scans |
+Start free for 60 days with zero credit card at **[bimwarp.com/portal](https://bimwarp.com/portal)** (`$0` forever for verified `.edu` students & researchers):
 
----
-
-## Public C-ABI v1 Function Reference (`include/bimwarp.h`)
-
-Every struct carries `struct_size` and `abi_version` (`1`), guaranteeing strict SemVer 2.0 backward compatibility across all `1.x` binaries.
-
-| Group | Functions |
-| :--- | :--- |
-| **Lifecycle & Memory** | `bw_sdk_version`, `bw_sdk_abi_version`, `bw_sdk_build_timestamp`, `bw_string_free` |
-| **Session, Licensing & Graceful Suspension** | `bw_session_create`, `bw_session_destroy`, `bw_session_license_info`, `bw_session_apply_status_verdict`, `bw_session_license_notice_json`, `bw_license_generate_request`, `bw_license_check_upgrade` |
-| **Conversion & Hooks** | `bw_session_set_locale`, `bw_convert_file`, `bw_convert_file_with_progress`, `bw_convert_with_sink` |
-| **Canonical WarpPack Storage** | `bw_pkg_open`, `bw_pkg_close`, `bw_pkg_get_stats`, `bw_pkg_query_aabb`, `bw_pkg_get_element_props_json`, `bw_pkg_search_props_json` |
+| Tier | Price (USD) | Included |
+| :--- | :--- | :--- |
+| **Student & Academic** | **$0 / 12 mo** | Verified `.edu` / GitHub Student Pack, non-commercial local SDK |
+| **Viewer PRO / Team** | **$19/mo** ($149/yr) / **$75/mo** (5 seats) | Live Share Pro (25 guests), 3D Clash/Diff, Excel BOQ, 16 AI/MCP tools |
+| **Indie / Desktop SDK** | **$149/mo** ($1,428/yr) | 2 dev seats (CI/CD exempt), all 16+ formats, 0% royalty, offline `BWLIC-v2` |
+| **SaaS & AI Commercial** | **$349/mo** ($3,588/yr) | 5 dev seats, unlimited cloud worker pods, AI/MCP ($0 token tax), origin-locked Web Embed |
+| **Pro All-Platform & Air-Gap** | **$699/mo** ($7,188/yr) | 15 dev seats, all 14 bindings (iOS/Android/Flutter/RN/Unity), 5 Air-Gapped clusters |
+| **Enterprise Perpetual** | **$15,900 one-time** | 100 seats, perpetual fallback forever + 1yr upgrades, optional $3,500/yr maintenance, 4h SLA |
+| **OEM Global Partner** | **$29,900 / yr** | 250+ seats, unlimited worldwide OEM redistribution, 0% royalty, source escrow option |
 
 ---
 
-## AI Coding Agent Skill (`SKILL.md` & `llms.txt`)
+## Star History & Community
 
-Give your AI assistant (**Claude Code, Codex, Antigravity, ChatGPT, Grok**) instant knowledge of the Bimwarp SDK:
-- **Skill URL:** `https://raw.githubusercontent.com/bimwarp/bimwarp-sdk/main/skills/bimwarp-sdk/SKILL.md`
-- **Website Docs & `llms.txt`:** `https://bimwarp.com/docs` and `https://bimwarp.com/llms.txt`
+If Bimwarp saves your engineering team weeks of CAD integration work, consider giving this repo a **Star** so more AEC & Digital Twin builders can discover it.
 
----
-
-## Licensing & Commercial Plans
-
-- **60-Day Free Evaluation:** Full-feature non-commercial trial key issued at [bimwarp.com/portal](https://bimwarp.com/portal?mode=register). See [`LICENSE-TRIAL-NONCOMMERCIAL.md`](LICENSE-TRIAL-NONCOMMERCIAL.md).
-- **Student & Academic (`$0 / 12 months`):** Verified `.edu` / GitHub Student Pack for personal workstation research & coursework (non-commercial, no SaaS hosting).
-- **Commercial Tiers:** Starter (`$119/mo`), SaaS Commercial (`$299/mo`), Pro Multi-Platform (`$599/mo`), Enterprise Perpetual (`$15,900` one-time), and Lifetime OEM (`$29,900` one-time). CI/CD runners and cloud autoscaling pods are unlimited & exempt from developer seat counts. See [`LICENSE-COMMERCIAL.md`](LICENSE-COMMERCIAL.md).
-- **Free Native Desktop Viewer:** Free personal & evaluation viewer under [`LICENSE-VIEWER-FREE.md`](LICENSE-VIEWER-FREE.md).
-- **Partner & Affiliate Program:** Referred buyers receive **10% OFF** their subscription; partners earn **20% recurring commission for 12 months**.
+<p align="center">
+  <a href="https://star-history.com/#bimwarp/bimwarp-sdk&Date">
+    <img src="https://api.star-history.com/svg?repos=bimwarp/bimwarp-sdk&type=Date" alt="Bimwarp SDK Star History" width="760" />
+  </a>
+</p>
 
 ---
 
-## Contact & Legal Notice
+## Security, Licensing & Contact
 
-- **General & Support:** `hi@bimwarp.com` | **Customer Care Portal:** `https://bimwarp.com/portal?tab=support`
-- *All third-party file format names (RVT, NWD, DWG, DXF, IFC, STEP, IGES, 3DM, SKP, DGN) are referenced strictly to describe native file-format interoperability and remain trademarks of their respective owners. Bimwarp is an independent pure-Rust implementation.*
+All binaries are reproducible, stripped, fat-LTO hardened, and published exclusively via GitHub Actions with verifiable [`SHA256SUMS.txt`](./SHA256SUMS.txt). See [`SECURITY.md`](./SECURITY.md), [`LICENSE-TRIAL-NONCOMMERCIAL.md`](./LICENSE-TRIAL-NONCOMMERCIAL.md), [`LICENSE-COMMERCIAL.md`](./LICENSE-COMMERCIAL.md), and [`LICENSE-VIEWER-FREE.md`](./LICENSE-VIEWER-FREE.md). Questions or enterprise procurement: **[hi@bimwarp.com](mailto:hi@bimwarp.com)**.
