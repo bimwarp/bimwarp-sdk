@@ -1,0 +1,6 @@
+{
+  "name": "Bimwarp.Sdk",
+  "rootNamespace": "Bimwarp.Unity",
+  "allowUnsafeCode": true,
+  "autoReferenced": true
+}
