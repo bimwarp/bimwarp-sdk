@@ -1,0 +1,14 @@
+f57039697b3af27fcfb3bce8594874bafcb5b3adc75622ad38fb52944d07a01f  bimwarp-cdn.js
+fdfd82bf09510622847e5d18b7d41b1f7863936033ee4ede963dc5d3e9ac7fa9  bimwarp-loader.js
+fa0dcd179e1e05417218b1368667a0e9d34d65629ad71218367687888e8313ef  bimwarp-sdk-v1.2.2-android-arm64-v8a-gradle.tar.gz
+df27797b8a2889d503cf8f0180d68d9599df002c06071f1e19bf768611b11f34  bimwarp-sdk-v1.2.2-android-multiabi-gradle.tar.gz
+c7aa7dccd9de171909cf42b48174a7d8f414e6969ce8cc43094c62a7f85e248a  bimwarp-sdk-v1.2.2-ios-arm64.tar.gz
+839b5be87dd4d06a4ab7f0d7b5247a51b2bb40cfad29bde30953f9fbc4c7fb0e  bimwarp-sdk-v1.2.2-ios-xcframework.tar.gz
+84fbe1c576776c8d378b2660c1e56696b0af669b308b80c2ceae944a52e546f2  bimwarp-sdk-v1.2.2-linux-x86_64.tar.gz
+2ebb0da117da4f9374c73d08924d180283a19dc1ff8081205e8b4d06420e3644  bimwarp-sdk-v1.2.2-macos-arm64.tar.gz
+ac3d1f37d784580c8bb19d53e513bed62cfe8abdc3f07a3e42a2672f6f84f9d1  bimwarp-sdk-v1.2.2-macos-universal.tar.gz
+d2c3583ec2d92f9cc8ef6519d914458b88718a018be37411f859708b8b4852d9  bimwarp-sdk-v1.2.2-windows-arm64.zip
+dd511754780dcfdec588034a6383f0ceb176eb3efc0e9ff195f52dd95d9e5ff9  bimwarp-sdk-v1.2.2-windows-x86_64.zip
+d374cb53e68eab9e801859b7e47e5f6cd94b9395f2ec978c825464097b04d3e4  bimwarp.h
+18dd74d2df68a7027965e5f1bc9cabb53449f8507f1431e839bcfed8544014dd  bimwarp.hpp
+c61f9f7cde5fa34d358aaaeb139d9a2ac2152a586a9c9ab340816e81bf92b0a7  install.sh

@@ -1,0 +1,26 @@
+Bimwarp Multi-Platform CAD & BIM SDK License Notice
+Copyright (c) 2026 Bimwarp (https://bimwarp.com). All rights reserved.
+
+This repository distributes hardened, binary-only Bimwarp SDK packages,
+public C/C++ headers, and multi-language FFI bindings under commercial and
+evaluation terms.
+
+Applicable license agreements are located in the `licenses/` directory:
+
+1. Commercial SDK License (Production / OEM / Enterprise):
+   licenses/LICENSE-COMMERCIAL.md
+
+2. 60-Day Non-Commercial Trial SDK License:
+   licenses/LICENSE-TRIAL-NONCOMMERCIAL.md
+
+3. Bimwarp Viewer Free End-User License Agreement (EULA):
+   licenses/LICENSE-VIEWER-FREE.md
+
+4. Bimwarp Viewer PRO Commercial License Agreement:
+   licenses/LICENSE-VIEWER-PRO.md
+
+To activate a free 60-day trial or manage air-gapped Ed25519 licenses:
+https://bimwarp.com/portal
+
+For commercial licensing, OEM redistribution, or enterprise inquiries:
+sales@bimwarp.com | support@bimwarp.com

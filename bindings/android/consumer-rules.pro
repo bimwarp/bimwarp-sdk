@@ -1,0 +1,3 @@
+-keep class com.bimwarp.sdk.BimwarpNative { *; }
+-keep class com.bimwarp.sdk.BimwarpSession { *; }
+-keep class com.bimwarp.sdk.ExportFormat { *; }
