@@ -92,37 +92,46 @@ def format_version(packed: int) -> str:
 
 
 def run_unlicensed_check(lib: ctypes.CDLL, rvt_path: Path) -> dict:
-    with tempfile.TemporaryDirectory(prefix="bw_unlic_") as tmp_dir:
-        cfg = BwSessionConfigV1()
-        cfg.struct_size = ctypes.sizeof(BwSessionConfigV1)
-        cfg.abi_version = BW_SDK_ABI_VERSION
-        cfg.strict_air_gapped = 1
-        cfg.state_dir_utf8 = os.path.join(tmp_dir, "state").encode("utf-8")
+    # Temporarily unset auto-discovery env vars so we strictly test the unlicensed code path
+    saved_env = {}
+    for k in ("BIMWARP_LICENSE_KEY", "BIMWARP_LICENSE_PATH"):
+        if k in os.environ:
+            saved_env[k] = os.environ.pop(k)
+    try:
+        with tempfile.TemporaryDirectory(prefix="bw_unlic_") as tmp_dir:
+            cfg = BwSessionConfigV1()
+            cfg.struct_size = ctypes.sizeof(BwSessionConfigV1)
+            cfg.abi_version = BW_SDK_ABI_VERSION
+            cfg.strict_air_gapped = 1
+            cfg.state_dir_utf8 = os.path.join(tmp_dir, "state").encode("utf-8")
 
-        sess = ctypes.c_void_p()
-        sess_rc = int(lib.bw_session_create(ctypes.byref(cfg), ctypes.byref(sess)))
-        if sess_rc != BW_STATUS_OK:
-            raise RuntimeError(f"bw_session_create failed unexpectedly: rc={sess_rc}")
+            sess = ctypes.c_void_p()
+            sess_rc = int(lib.bw_session_create(ctypes.byref(cfg), ctypes.byref(sess)))
+            if sess_rc != BW_STATUS_OK:
+                raise RuntimeError(f"bw_session_create failed unexpectedly: rc={sess_rc}")
 
-        try:
-            out_path = os.path.join(tmp_dir, "should_not_exist.json").encode("utf-8")
-            conv_rc = int(
-                lib.bw_convert_file(
-                    sess,
-                    str(rvt_path).encode("utf-8"),
-                    out_path,
-                    ctypes.c_uint32(BW_EXPORT_FORMAT_JSON_MANIFEST),
+            try:
+                out_path = os.path.join(tmp_dir, "should_not_exist.json").encode("utf-8")
+                conv_rc = int(
+                    lib.bw_convert_file(
+                        sess,
+                        str(rvt_path).encode("utf-8"),
+                        out_path,
+                        ctypes.c_uint32(BW_EXPORT_FORMAT_JSON_MANIFEST),
+                    )
                 )
-            )
-            notice_ptr = lib.bw_session_license_notice_json(sess, b"en")
-            notice = {}
-            if notice_ptr:
-                try:
-                    notice = json.loads(ctypes.string_at(notice_ptr).decode("utf-8"))
-                finally:
-                    lib.bw_string_free(notice_ptr)
-        finally:
-            lib.bw_session_destroy(sess)
+                notice_ptr = lib.bw_session_license_notice_json(sess, b"en")
+                notice = {}
+                if notice_ptr:
+                    try:
+                        notice = json.loads(ctypes.string_at(notice_ptr).decode("utf-8"))
+                    finally:
+                        lib.bw_string_free(notice_ptr)
+            finally:
+                lib.bw_session_destroy(sess)
+    finally:
+        for k, v in saved_env.items():
+            os.environ[k] = v
 
     if conv_rc != BW_STATUS_LICENSE_REQUIRED:
         raise AssertionError(
