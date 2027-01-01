@@ -2,7 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <PackageId>Bimwarp.Sdk</PackageId>
-    <Version>1.2.2</Version>
+    <Version>1.2.3</Version>
     <Authors>Bimwarp</Authors>
     <Company>Bimwarp</Company>
     <Description>Pure-Rust Multi-Platform BIM &amp; CAD SDK (16+ formats, zero-copy Output Sink Hooks, air-gapped Ed25519 BWLIC-v2).</Description>

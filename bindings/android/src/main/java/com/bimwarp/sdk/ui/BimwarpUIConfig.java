@@ -213,8 +213,37 @@ public final class BimwarpUIConfig {
         }
     }
 
+    /** Camera-frustum-scoped streaming progress matching `@bimwarp/engine` `ViewStreamProgress`. */
+    public static final class ViewStreamProgress {
+        public final boolean active;
+        public final boolean indeterminate;
+        public final float progress;
+        public final int pendingInView;
+        public final boolean viewGeometryComplete;
+
+        public ViewStreamProgress(
+                boolean active,
+                boolean indeterminate,
+                float progress,
+                int pendingInView,
+                boolean viewGeometryComplete) {
+            this.active = active;
+            this.indeterminate = indeterminate;
+            this.progress = progress;
+            this.pendingInView = pendingInView;
+            this.viewGeometryComplete = viewGeometryComplete;
+        }
+    }
+
+    public interface OnViewStreamProgressListener {
+        void onViewStreamProgress(ViewStreamProgress progress);
+    }
+
     public UiMode uiMode = UiMode.STUDIO;
     public final UiVisibility visibility = new UiVisibility();
     public final Localization localization = new Localization("en");
     public final ContextMenuRegistry contextMenu = new ContextMenuRegistry();
+    /** Keep camera world-upright (+/-88.5 deg elevation clamp) when enabled. */
+    public boolean constrainedOrbit = false;
+    public OnViewStreamProgressListener viewStreamProgressListener;
 }

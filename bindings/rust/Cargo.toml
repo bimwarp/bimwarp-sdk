@@ -1,0 +1,10 @@
+[package]
+name = "bimwarp-sdk"
+version = "1.2.3"
+edition = "2024"
+license = "PROPRIETARY"
+description = "Safe idiomatic Rust FFI wrapper for the Bimwarp Commercial Native SDK (libbimwarp_sdk)."
+
+[dependencies]
+
+[workspace]

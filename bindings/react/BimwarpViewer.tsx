@@ -12,6 +12,24 @@
 
 import React, { useEffect, useImperativeHandle, useRef } from "react";
 
+const BIMWARP_SDK_CHANNEL = "bimwarp-sdk";
+
+/** iOS Safari gesture events blocked on the viewer iframe so 2-finger pinch never zooms the host page. */
+const IOS_GESTURE_EVENTS = ["gesturestart", "gesturechange", "gestureend"] as const;
+
+/** Default touch-locked iframe styling guaranteeing responsive mobile pinch-zoom & pan forwarding. */
+const DEFAULT_IFRAME_STYLE: React.CSSProperties = {
+  border: 0,
+  display: "block",
+  width: "100%",
+  height: "100%",
+  touchAction: "none",
+  overscrollBehavior: "none",
+  userSelect: "none",
+  WebkitUserSelect: "none",
+  WebkitTouchCallout: "none",
+};
+
 export type BimwarpContextMenuPosition =
   | { at: "start" }
   | { at: "end" }
@@ -53,6 +71,20 @@ export interface BimwarpLicenseNoticeEvent {
   licenseId?: string;
 }
 
+/** Camera-frustum-scoped streaming progress emitted as the user orbits or zooms into regions. */
+export interface BimwarpViewStreamProgress {
+  /** True while the current camera view still has geometry, close-up details, or edges loading. */
+  active: boolean;
+  /** True during initial boot/manifest discovery before concrete view units are known. */
+  indeterminate: boolean;
+  /** Completion fraction `[0, 1]` scoped strictly to the currently visible camera region. */
+  progress: number;
+  /** Remaining pending streaming waves and close-up detail cells intersecting the current view. */
+  pendingInView: number;
+  /** True once all geometry needed by the current camera view has landed on the GPU. */
+  viewGeometryComplete: boolean;
+}
+
 export interface BimwarpViewerHandle {
   sendCommand(command: string, params?: Record<string, unknown>): void;
   setUIMode(mode: "studio" | "headless"): void;
@@ -65,6 +97,7 @@ export interface BimwarpViewerHandle {
   replaceContextMenu(items: BimwarpCustomMenuItem[] | null): void;
   flyToPreset(preset: "iso" | "top" | "front" | "back" | "left" | "right"): void;
   fitAll(): void;
+  setConstrainedOrbit(enabled: boolean): void;
 }
 
 export interface BimwarpViewerProps {
@@ -91,6 +124,8 @@ export interface BimwarpViewerProps {
     replaceAll?: BimwarpCustomMenuItem[] | null;
   };
   theme?: "daylight" | "obsidian";
+  /** Keep camera world-upright (clamped at +/-88.5 deg elevation) instead of free 360-degree tumble. */
+  constrainedOrbit?: boolean;
   className?: string;
   style?: React.CSSProperties;
   onReady?: () => void;
@@ -100,6 +135,7 @@ export interface BimwarpViewerProps {
   onContextMenuAction?: (ev: { itemId: string; elementId?: number | null }) => void;
   onLicenseStatusChange?: (notice: BimwarpLicenseNoticeEvent) => void;
   onProgress?: (ev: { progress: number; status: string }) => void;
+  onViewStreamProgress?: (progress: BimwarpViewStreamProgress) => void;
   onError?: (message: string) => void;
 }
 
@@ -115,6 +151,7 @@ export const BimwarpViewer = React.forwardRef<BimwarpViewerHandle, BimwarpViewer
       customStrings,
       contextMenu,
       theme,
+      constrainedOrbit,
       className,
       style,
       onReady,
@@ -124,6 +161,7 @@ export const BimwarpViewer = React.forwardRef<BimwarpViewerHandle, BimwarpViewer
       onContextMenuAction,
       onLicenseStatusChange,
       onProgress,
+      onViewStreamProgress,
       onError,
     },
     ref,
@@ -134,7 +172,7 @@ export const BimwarpViewer = React.forwardRef<BimwarpViewerHandle, BimwarpViewer
 
     const sendCommand = (command: string, params: Record<string, unknown> = {}) => {
       iframeRef.current?.contentWindow?.postMessage(
-        { channel: "bimwarp-sdk", requestId: `react_${seqRef.current++}`, command, params },
+        { channel: BIMWARP_SDK_CHANNEL, requestId: `react_${seqRef.current++}`, command, params },
         targetOrigin,
       );
     };
@@ -152,6 +190,8 @@ export const BimwarpViewer = React.forwardRef<BimwarpViewerHandle, BimwarpViewer
       replaceContextMenu: (items) => sendCommand("contextMenu.replaceAll", { items }),
       flyToPreset: (preset) => sendCommand("camera.flyToPreset", { preset }),
       fitAll: () => sendCommand("camera.fitAll", {}),
+      setConstrainedOrbit: (enabled) =>
+        sendCommand("camera.setConstrainedOrbit", { enabled: Boolean(enabled) }),
     }));
 
     const qs = new URLSearchParams({
@@ -161,17 +201,39 @@ export const BimwarpViewer = React.forwardRef<BimwarpViewerHandle, BimwarpViewer
     });
     if (modelId) qs.set("model", modelId);
     if (theme) qs.set("theme", theme);
+    if (typeof constrainedOrbit === "boolean") {
+      qs.set("constrained_orbit", constrainedOrbit ? "1" : "0");
+    }
     const src = `${targetOrigin}/viewer?${qs.toString()}`;
+
+    useEffect(() => {
+      const iframeEl = iframeRef.current;
+      if (!iframeEl) return;
+      const preventHostPinchZoom = (event: Event) => {
+        event.preventDefault();
+      };
+      for (const evName of IOS_GESTURE_EVENTS) {
+        iframeEl.addEventListener(evName, preventHostPinchZoom, { passive: false });
+      }
+      return () => {
+        for (const evName of IOS_GESTURE_EVENTS) {
+          iframeEl.removeEventListener(evName, preventHostPinchZoom);
+        }
+      };
+    }, []);
 
     useEffect(() => {
       const onMessage = (event: MessageEvent) => {
         if (event.origin !== targetOrigin) return;
         const msg = event.data;
-        if (!msg || msg.channel !== "bimwarp-sdk") return;
+        if (!msg || msg.channel !== BIMWARP_SDK_CHANNEL) return;
         if (msg.event === "viewer:ready") {
           if (uiVisibility) sendCommand("ui.setVisibility", uiVisibility as Record<string, unknown>);
           if (customStrings) sendCommand("i18n.mergeStrings", customStrings);
           if (contextMenu) sendCommand("contextMenu.configure", contextMenu as Record<string, unknown>);
+          if (typeof constrainedOrbit === "boolean") {
+            sendCommand("camera.setConstrainedOrbit", { enabled: constrainedOrbit });
+          }
           onReady?.();
         }
         if (msg.event === "model:loaded") onModelLoaded?.(msg.payload);
@@ -180,6 +242,7 @@ export const BimwarpViewer = React.forwardRef<BimwarpViewerHandle, BimwarpViewer
         if (msg.event === "contextMenu:action") onContextMenuAction?.(msg.payload);
         if (msg.event === "license:statusChange") onLicenseStatusChange?.(msg.payload);
         if (msg.event === "conversion:progress") onProgress?.(msg.payload);
+        if (msg.event === "stream:viewProgress") onViewStreamProgress?.(msg.payload);
         if (msg.event === "viewer:error") onError?.(String(msg.payload?.message ?? "Embed error"));
       };
       window.addEventListener("message", onMessage);
@@ -189,6 +252,7 @@ export const BimwarpViewer = React.forwardRef<BimwarpViewerHandle, BimwarpViewer
       uiVisibility,
       customStrings,
       contextMenu,
+      constrainedOrbit,
       onReady,
       onModelLoaded,
       onSelectionChange,
@@ -196,6 +260,7 @@ export const BimwarpViewer = React.forwardRef<BimwarpViewerHandle, BimwarpViewer
       onContextMenuAction,
       onLicenseStatusChange,
       onProgress,
+      onViewStreamProgress,
       onError,
     ]);
 
@@ -206,7 +271,7 @@ export const BimwarpViewer = React.forwardRef<BimwarpViewerHandle, BimwarpViewer
         title="Bimwarp Authenticated 3D/2D Viewer"
         allow="fullscreen; clipboard-write"
         className={className}
-        style={{ border: 0, width: "100%", height: "100%", ...style }}
+        style={{ ...DEFAULT_IFRAME_STYLE, ...style }}
       />
     );
   },

@@ -148,6 +148,15 @@ class BimwarpContextMenuRegistry {
     }
 }
 
+/** Camera-frustum-scoped streaming progress matching `@bimwarp/engine` `ViewStreamProgress`. */
+data class BimwarpViewStreamProgress(
+    val active: Boolean,
+    val indeterminate: Boolean,
+    val progress: Float,
+    val pendingInView: Int,
+    val viewGeometryComplete: Boolean,
+)
+
 /** Complete viewer lifecycle & interaction callbacks for building 100% custom Android UIs. */
 interface BimwarpViewerListener {
     fun onReady() {}
@@ -156,6 +165,7 @@ interface BimwarpViewerListener {
     fun onSectionChanged(enabled: Boolean, normalizedZ: Float) {}
     fun onXrayChanged(enabled: Boolean) {}
     fun onContextMenuAction(itemId: String, elementId: Int?) {}
+    fun onViewStreamProgress(progress: BimwarpViewStreamProgress) {}
     fun onLicenseStatusChanged(notice: BimwarpLicenseNotice) {}
 }
 
@@ -164,5 +174,7 @@ data class BimwarpUIConfig(
     val visibility: BimwarpUIVisibility = BimwarpUIVisibility(),
     val localization: BimwarpLocalization = BimwarpLocalization("en"),
     val contextMenu: BimwarpContextMenuRegistry = BimwarpContextMenuRegistry(),
+    /** Keep camera world-upright (+/-88.5 deg elevation clamp) when enabled. */
+    val constrainedOrbit: Boolean = false,
     val listener: BimwarpViewerListener? = null,
 )

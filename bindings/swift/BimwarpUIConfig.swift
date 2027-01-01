@@ -209,6 +209,29 @@ public final class BimwarpContextMenuRegistry {
     }
 }
 
+/// Camera-frustum-scoped streaming progress matching `@bimwarp/engine` `ViewStreamProgress`.
+public struct BimwarpViewStreamProgress: Sendable, Equatable {
+    public let active: Bool
+    public let indeterminate: Bool
+    public let progress: Float
+    public let pendingInView: Int
+    public let viewGeometryComplete: Bool
+
+    public init(
+        active: Bool,
+        indeterminate: Bool,
+        progress: Float,
+        pendingInView: Int,
+        viewGeometryComplete: Bool
+    ) {
+        self.active = active
+        self.indeterminate = indeterminate
+        self.progress = progress
+        self.pendingInView = pendingInView
+        self.viewGeometryComplete = viewGeometryComplete
+    }
+}
+
 /// Complete viewer event delegate for building 100% custom iOS/macOS SwiftUI interfaces.
 public protocol BimwarpViewerDelegate: AnyObject {
     func bimwarpViewerDidBecomeReady()
@@ -217,6 +240,7 @@ public protocol BimwarpViewerDelegate: AnyObject {
     func bimwarpViewerDidChangeSection(enabled: Bool, normalizedZ: Float)
     func bimwarpViewerDidToggleXray(enabled: Bool)
     func bimwarpViewerDidTriggerContextMenu(itemId: String, elementId: Int?)
+    func bimwarpViewerDidUpdateViewStreamProgress(_ progress: BimwarpViewStreamProgress)
     func bimwarpViewerDidUpdateLicenseNotice(_ notice: BimwarpLicenseNotice)
 }
 
@@ -227,6 +251,7 @@ public extension BimwarpViewerDelegate {
     func bimwarpViewerDidChangeSection(enabled: Bool, normalizedZ: Float) {}
     func bimwarpViewerDidToggleXray(enabled: Bool) {}
     func bimwarpViewerDidTriggerContextMenu(itemId: String, elementId: Int?) {}
+    func bimwarpViewerDidUpdateViewStreamProgress(_ progress: BimwarpViewStreamProgress) {}
     func bimwarpViewerDidUpdateLicenseNotice(_ notice: BimwarpLicenseNotice) {}
 }
 
@@ -235,6 +260,8 @@ public struct BimwarpUIConfig {
     public var visibility = BimwarpUIVisibility()
     public var localization = BimwarpLocalization(locale: "en")
     public var contextMenu = BimwarpContextMenuRegistry()
+    /// Keep camera world-upright (+/-88.5 deg pitch clamp) when enabled.
+    public var constrainedOrbit: Bool = false
     public weak var delegate: BimwarpViewerDelegate?
 
     public init() {}

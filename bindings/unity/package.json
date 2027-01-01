@@ -1,8 +1,8 @@
 {
   "name": "com.bimwarp.sdk",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "displayName": "Bimwarp Pure-Rust BIM & CAD SDK",
-  "description": "Zero-dependency Pure-Rust native plugin for loading 16+ BIM & CAD formats (RVT, NWD, IFC, DWG, Civil 3D, STEP, IGES, Rhino, SketchUp) directly into Unity with air-gapped Ed25519 licensing.",
+  "description": "Zero-dependency Pure-Rust native plugin for loading 16+ BIM & CAD formats (RVT, NWD, IFC, DWG, Civil 3D, STEP, IGES, Rhino, SketchUp) directly into Unity with shared-index multi-view conversion, clash/diff/BOQ analysis, and air-gapped Ed25519 licensing.",
   "unity": "2022.3",
   "author": {
     "name": "Bimwarp",
@@ -10,5 +10,12 @@
     "url": "https://bimwarp.com"
   },
   "licensesUrl": "https://bimwarp.com/docs",
-  "keywords": ["bim", "cad", "revit", "ifc", "dwg", "step", "digital-twin", "rust"]
+  "keywords": ["bim", "cad", "revit", "ifc", "dwg", "nwd", "step", "digital-twin", "rust"],
+  "samples": [
+    {
+      "displayName": "Bimwarp 3D BIM Loader Demo",
+      "description": "Complete scene loader with zero-copy native sink, Z-up to Unity Y-up conversion, orbit camera, click-to-pick property HUD, and sample IFC fixture.",
+      "path": "Samples~/BimwarpDemo"
+    }
+  ]
 }

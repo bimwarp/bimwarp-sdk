@@ -1,0 +1,60 @@
+// Bimwarp Commercial SDK v1.2.3 - C3 Language Native C-ABI Interface
+module bimwarp;
+
+const uint BW_SDK_ABI_VERSION        = 1;
+const uint BW_EXPORT_FORMAT_BWPACK   = 0;
+const uint BW_EXPORT_FORMAT_GLB      = 1;
+const uint BW_EXPORT_FORMAT_OBJ      = 2;
+const uint BW_EXPORT_FORMAT_STL      = 3;
+const uint BW_EXPORT_FORMAT_JSON     = 4;
+const uint BW_EXPORT_FORMAT_PDF      = 5;
+const uint BW_CONVERT_FLAG_ALL_VIEWS = 1;
+
+distinct BwSession = void;
+distinct BwPackageReader = void;
+
+struct BwSessionConfigV1 {
+    uint struct_size;
+    uint abi_version;
+    uint max_threads;
+    uint strict_air_gapped;
+    char* state_dir_utf8;
+    char* license_key_or_path_utf8;
+    ulong[4] _reserved;
+}
+
+struct BwLicenseInfoV1 {
+    uint struct_size;
+    uint abi_version;
+    uint permitted;
+    uint air_gapped;
+    long days_remaining;
+    long expires_at_unix;
+    ulong allowed_formats_mask;
+    uint max_major_version;
+    uint seats;
+}
+
+extern fn uint bw_sdk_version() @extern("bw_sdk_version");
+extern fn uint bw_sdk_build_number() @extern("bw_sdk_build_number");
+extern fn uint bw_sdk_abi_version() @extern("bw_sdk_abi_version");
+extern fn void bw_string_free(char* ptr) @extern("bw_string_free");
+extern fn char* bw_license_generate_request() @extern("bw_license_generate_request");
+extern fn int bw_session_create(BwSessionConfigV1* cfg, BwSession** out_session) @extern("bw_session_create");
+extern fn void bw_session_destroy(BwSession* session) @extern("bw_session_destroy");
+extern fn int bw_session_license_info(BwSession* session, BwLicenseInfoV1* out_info) @extern("bw_session_license_info");
+extern fn int bw_convert_file_ex(
+    BwSession* session,
+    char* input_path_utf8,
+    char* output_path_utf8,
+    uint export_format,
+    uint convert_flags,
+    void* progress_cb,
+    void* user_data
+) @extern("bw_convert_file_ex");
+extern fn int bw_export_boq_file(
+    BwSession* session,
+    char* input_path_utf8,
+    char* output_path_utf8,
+    uint format_code
+) @extern("bw_export_boq_file");

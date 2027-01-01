@@ -45,10 +45,14 @@ public struct BimwarpViewCubeOverlay: View {
 
     @State private var lastDrag: CGSize = .zero
     @State private var isDragging = false
+    @State private var isPinchYielding = false
 
     private static let cubeSizePt: CGFloat = 104
     private static let ringZ: Float = -1.03
     private static let ringMidR: Float = 2.15
+    private static let dragTapThresholdPt: CGFloat = 6
+    private static let idleOpacity: Double = 0.68
+    private static let activeOpacity: Double = 1.0
 
     public init(
         yawRad: Float,
@@ -232,13 +236,29 @@ public struct BimwarpViewCubeOverlay: View {
             }
         }
         .frame(width: Self.cubeSizePt, height: Self.cubeSizePt)
-        .opacity(isDragging ? 1.0 : 0.68)
+        .opacity(isDragging ? Self.activeOpacity : Self.idleOpacity)
         .contentShape(Circle())
-        .gesture(
+        // Use simultaneous gestures so 2-finger pinch-zoom on iPhone/iPad is NEVER swallowed
+        // when one finger touches near the top-right ViewCube overlay.
+        .simultaneousGesture(
+            MagnificationGesture()
+                .onChanged { _ in
+                    isPinchYielding = true
+                    isDragging = false
+                    lastDrag = .zero
+                }
+                .onEnded { _ in
+                    isPinchYielding = false
+                    isDragging = false
+                    lastDrag = .zero
+                }
+        )
+        .simultaneousGesture(
             DragGesture(minimumDistance: 0)
                 .onChanged { val in
+                    guard !isPinchYielding else { return }
                     let travel = hypot(val.translation.width, val.translation.height)
-                    if travel > 6 {
+                    if travel > Self.dragTapThresholdPt {
                         isDragging = true
                         let dx = Float(val.translation.width - lastDrag.width)
                         let dy = Float(val.translation.height - lastDrag.height)
@@ -247,10 +267,12 @@ public struct BimwarpViewCubeOverlay: View {
                     lastDrag = val.translation
                 }
                 .onEnded { val in
+                    let yielded = isPinchYielding
                     let travel = hypot(val.translation.width, val.translation.height)
                     lastDrag = .zero
                     isDragging = false
-                    if travel <= 6 {
+                    guard !yielded else { return }
+                    if travel <= Self.dragTapThresholdPt {
                         let normYaw = abs(yawRad.truncatingRemainder(dividingBy: .pi * 2))
                         if pitchRad > 1.15 {
                             onSelectPreset("iso")

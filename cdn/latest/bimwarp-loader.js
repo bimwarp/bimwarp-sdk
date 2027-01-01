@@ -1,13 +1,13 @@
 /**
- * Bimwarp Smart Auto-Fallback Bootstrap Loader (`latest` -> `v1.2.2`).
+ * Bimwarp Smart Auto-Fallback Bootstrap Loader (`latest` -> `v1.2.3`).
  *
  * Automatically fails over across global & non-Cloudflare mirrors if a regional firewall
  * or corporate proxy blocks the primary URL:
  *   1. window.BIMWARP_SELF_HOSTED_MIRROR (optional intranet mirror)
  *   2. https://dl.bimwarp.com/latest/bimwarp-cdn.js          (Primary Edge CDN)
  *   3. https://dl-direct.bimwarp.com/latest/bimwarp-cdn.js   (Direct non-Cloudflare origin)
- *   4. https://cdn.jsdelivr.net/gh/bimwarp/bimwarp-sdk@v1.2.2/cdn/v1.2.2/bimwarp-cdn.js
- *   5. https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.2/bimwarp-cdn.js
+ *   4. https://cdn.jsdelivr.net/gh/bimwarp/bimwarp-sdk@v1.2.3/cdn/v1.2.3/bimwarp-cdn.js
+ *   5. https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.3/bimwarp-cdn.js
  */
 (function (w, d) {
   "use strict";
@@ -21,8 +21,8 @@
   sources.push(
     "https://dl.bimwarp.com/latest/bimwarp-cdn.js",
     "https://dl-direct.bimwarp.com/latest/bimwarp-cdn.js",
-    "https://cdn.jsdelivr.net/gh/bimwarp/bimwarp-sdk@v1.2.2/cdn/v1.2.2/bimwarp-cdn.js",
-    "https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.2/bimwarp-cdn.js",
+    "https://cdn.jsdelivr.net/gh/bimwarp/bimwarp-sdk@v1.2.3/cdn/v1.2.3/bimwarp-cdn.js",
+    "https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.3/bimwarp-cdn.js",
   );
 
   var queue = [];

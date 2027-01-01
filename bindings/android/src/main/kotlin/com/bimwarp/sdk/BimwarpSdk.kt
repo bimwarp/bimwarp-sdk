@@ -1,7 +1,10 @@
-// Bimwarp Commercial SDK v1.2.2 - Android / JVM Kotlin JNI Binding
+// Bimwarp Commercial SDK v1.2.3 - Android / JVM Kotlin JNI Binding
 // Built-in Rust JNI symbols are embedded directly inside libbimwarp_sdk.so.
 package com.bimwarp.sdk
 
+import android.content.Context
+import android.content.pm.PackageManager
+import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
 import org.json.JSONObject
@@ -72,6 +75,14 @@ object BimwarpNative {
     @JvmStatic external fun sdkVersion(): Int
     @JvmStatic external fun sdkAbiVersion(): Int
     @JvmStatic external fun generateOfflineRequest(): String
+    /** Registers Android Context natively so Rust JNI reads packageName & noBackupFilesDir directly. */
+    @JvmStatic external fun registerAndroidContext(context: Context): Int
+    @JvmStatic external fun registerAndroidIdentity(
+        packageName: String?,
+        certSha256Hex: String?,
+        noBackupDir: String?,
+        assetLicenseText: String?,
+    ): Int
     @JvmStatic external fun sessionCreate(
         licenseKeyOrPath: String?,
         stateDir: String?,
@@ -107,6 +118,98 @@ class BimwarpSession(
     private val airGapped: Boolean = false,
     private val locale: String = "en",
 ) : AutoCloseable {
+    companion object {
+        private const val ASSET_LICENSE_NAME = "bimwarp.bwlic"
+        private const val RAW_LICENSE_NAME = "bimwarp_license"
+        private const val MANIFEST_META_KEY = "com.bimwarp.LICENSE_KEY"
+
+        /**
+         * Firebase-style zero-config initializer for Android apps.
+         *
+         * Automatically resolves the signed `BWLIC-v2` license in deterministic fallback order:
+         * 1. Explicit [explicitKeyOrPath] argument (if provided)
+         * 2. `AndroidManifest.xml` `<meta-data android:name="com.bimwarp.LICENSE_KEY" .../>`
+         * 3. `app/src/main/assets/bimwarp.bwlic`
+         * 4. `app/src/main/res/raw/bimwarp_license`
+         * 5. `context.filesDir/bimwarp.bwlic`
+         *
+         * Automatically persists anti-rollback & revocation cache under `context.noBackupFilesDir/bw_state`.
+         * Throws an actionable [IllegalStateException] listing every searched location if missing.
+         */
+        @JvmStatic
+        @JvmOverloads
+        fun autoInit(
+            context: Context,
+            explicitKeyOrPath: String? = null,
+            airGapped: Boolean = false,
+            locale: String = "en",
+        ): BimwarpSession {
+            val appCtx = context.applicationContext
+            // Register native Android Context identity via JNI before license verification
+            try {
+                BimwarpNative.registerAndroidContext(appCtx)
+            } catch (_: Throwable) {
+                // ignore on non-Android JVM test hosts
+            }
+            val searched = mutableListOf<String>()
+            var resolved: String? = explicitKeyOrPath?.trim()?.takeIf { it.isNotEmpty() }
+
+            if (resolved == null) {
+                searched += "AndroidManifest.xml <meta-data name=\"$MANIFEST_META_KEY\">"
+                try {
+                    val appInfo = appCtx.packageManager.getApplicationInfo(
+                        appCtx.packageName,
+                        PackageManager.GET_META_DATA,
+                    )
+                    resolved = appInfo.metaData?.getString(MANIFEST_META_KEY)?.trim()?.takeIf { it.isNotEmpty() }
+                } catch (_: Throwable) {
+                    // ignore missing metadata
+                }
+            }
+
+            if (resolved == null) {
+                searched += "app/src/main/assets/$ASSET_LICENSE_NAME"
+                try {
+                    resolved = appCtx.assets.open(ASSET_LICENSE_NAME).bufferedReader().use { it.readText().trim() }
+                        .takeIf { it.isNotEmpty() }
+                } catch (_: Throwable) {
+                    // asset not bundled
+                }
+            }
+
+            if (resolved == null) {
+                searched += "app/src/main/res/raw/$RAW_LICENSE_NAME"
+                val rawId = appCtx.resources.getIdentifier(RAW_LICENSE_NAME, "raw", appCtx.packageName)
+                if (rawId != 0) {
+                    resolved = appCtx.resources.openRawResource(rawId).bufferedReader().use { it.readText().trim() }
+                        .takeIf { it.isNotEmpty() }
+                }
+            }
+
+            if (resolved == null) {
+                val localFile = File(appCtx.filesDir, ASSET_LICENSE_NAME)
+                searched += localFile.absolutePath
+                if (localFile.isFile) {
+                    resolved = localFile.absolutePath
+                }
+            }
+
+            val finalLicense = resolved ?: throw IllegalStateException(
+                "Bimwarp license not found (BW_STATUS_LICENSE_REQUIRED). " +
+                    "Drop your signed bimwarp.bwlic into app/src/main/assets/$ASSET_LICENSE_NAME " +
+                    "(similar to google-services.json). Searched: ${searched.joinToString(" -> ")}",
+            )
+
+            val stateDir = File(appCtx.noBackupFilesDir, "bw_state").apply { mkdirs() }.absolutePath
+            return BimwarpSession(
+                licenseKeyOrPath = finalLicense,
+                stateDir = stateDir,
+                airGapped = airGapped,
+                locale = locale,
+            )
+        }
+    }
+
     private var handle: Long = BimwarpNative.sessionCreate(licenseKeyOrPath, stateDir, airGapped)
 
     init {

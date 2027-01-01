@@ -1,4 +1,4 @@
-/// Bimwarp Commercial SDK v1.2.2 - Flutter Zero-Copy Dart FFI Plugin.
+/// Bimwarp Commercial SDK v1.2.3 - Flutter Zero-Copy Dart FFI Plugin.
 ///
 /// Calls `libbimwarp_sdk` directly via `dart:ffi` across Android, iOS, macOS,
 /// Windows, and Linux with zero MethodChannel JSON serialization overhead.
@@ -14,6 +14,9 @@ const int bwExportFormatBwpack = 0;
 const int bwExportFormatGlb = 1;
 const int bwExportFormatObj = 2;
 const int bwExportFormatStl = 3;
+const int bwExportFormatJsonManifest = 4;
+const int bwExportFormatPdf = 5;
+const int bwConvertFlagAllViews = 0x00000001;
 
 final class BwSessionConfigV1 extends Struct {
   @Uint32()
@@ -97,6 +100,21 @@ class BimwarpFlutterSdk {
       _lib.lookupFunction<
           Int32 Function(Pointer<Void>, Pointer<Utf8>, Pointer<Utf8>, Uint32),
           int Function(Pointer<Void>, Pointer<Utf8>, Pointer<Utf8>, int)>('bw_convert_file');
+  late final int Function(Pointer<Utf8>, Pointer<Pointer<Void>>) _pkgOpen =
+      _lib.lookupFunction<
+          Int32 Function(Pointer<Utf8>, Pointer<Pointer<Void>>),
+          int Function(Pointer<Utf8>, Pointer<Pointer<Void>>)>('bw_pkg_open');
+  late final void Function(Pointer<Void>) _pkgClose =
+      _lib.lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
+          'bw_pkg_close');
+  late final Pointer<Utf8> Function(Pointer<Void>, Pointer<Utf8>, int) _pkgSearchProps =
+      _lib.lookupFunction<
+          Pointer<Utf8> Function(Pointer<Void>, Pointer<Utf8>, Uint32),
+          Pointer<Utf8> Function(Pointer<Void>, Pointer<Utf8>, int)>('bw_pkg_search_props_json');
+  late final Pointer<Utf8> Function(Pointer<Void>, int) _pkgElementProps =
+      _lib.lookupFunction<
+          Pointer<Utf8> Function(Pointer<Void>, Uint32),
+          Pointer<Utf8> Function(Pointer<Void>, int)>('bw_pkg_get_element_props_json');
 
   BimwarpFlutterSdk({DynamicLibrary? library}) : _lib = library ?? _openBimwarpLibrary();
 
@@ -111,6 +129,68 @@ class BimwarpFlutterSdk {
     } finally {
       _stringFree(ptr);
     }
+  }
+
+  /// Firebase-style zero-config session creation across iOS, Android, macOS, Windows, and Linux.
+  ///
+  /// Resolves your `BWLIC-v2` license automatically in deterministic fallback order:
+  /// 1. Explicit [licenseKeyOrPath] (raw `BWLIC-v2.*` token or file path)
+  /// 2. [bundledAssetText] loaded from `rootBundle.loadString('assets/bimwarp.bwlic')`
+  /// 3. Environment variables `BIMWARP_LICENSE_KEY` / `BIMWARP_LICENSE_PATH`
+  /// 4. `./bimwarp.bwlic` (current working directory on Windows/macOS/Linux)
+  /// 5. Standard OS config directory (`~/.config/bimwarp/bimwarp.bwlic` or `%ProgramData%\Bimwarp\bimwarp.bwlic`)
+  ///
+  /// Note: For Flutter Web builds (`kIsWeb`), use `@bimwarp/engine` / `bimwarp-cdn.js` with
+  /// an origin-locked `BWEMB-v1` embed token instead of native `dart:ffi`.
+  Pointer<Void> autoInitSession({
+    String? licenseKeyOrPath,
+    String? bundledAssetText,
+    String? stateDir,
+    bool airGapped = true,
+  }) {
+    final searched = <String>[];
+    String? resolved = licenseKeyOrPath?.trim();
+    if (resolved != null && resolved.isEmpty) resolved = null;
+
+    if (resolved == null) {
+      searched.add("Flutter asset 'assets/bimwarp.bwlic' (pass via bundledAssetText)");
+      final asset = bundledAssetText?.trim();
+      if (asset != null && asset.isNotEmpty) resolved = asset;
+    }
+    if (resolved == null) {
+      searched.add('ENV[BIMWARP_LICENSE_KEY / BIMWARP_LICENSE_PATH]');
+      final envKey = Platform.environment['BIMWARP_LICENSE_KEY']?.trim();
+      final envPath = Platform.environment['BIMWARP_LICENSE_PATH']?.trim();
+      if (envKey != null && envKey.isNotEmpty) {
+        resolved = envKey;
+      } else if (envPath != null && envPath.isNotEmpty && File(envPath).existsSync()) {
+        resolved = envPath;
+      }
+    }
+    if (resolved == null) {
+      final cwdFile = File('bimwarp.bwlic');
+      searched.add(cwdFile.path);
+      if (cwdFile.existsSync()) resolved = cwdFile.path;
+    }
+    if (resolved == null) {
+      final osDefault = Platform.isWindows
+          ? '${Platform.environment['ProgramData'] ?? r'C:\ProgramData'}\\Bimwarp\\bimwarp.bwlic'
+          : '${Platform.environment['XDG_CONFIG_HOME'] ?? '${Platform.environment['HOME'] ?? ''}/.config'}/bimwarp/bimwarp.bwlic';
+      searched.add(osDefault);
+      if (File(osDefault).existsSync()) resolved = osDefault;
+    }
+    if (resolved == null) {
+      throw StateError(
+        'Bimwarp license not found (BW_STATUS_LICENSE_REQUIRED). '
+        'Add assets/bimwarp.bwlic to pubspec.yaml (like Firebase config) or set BIMWARP_LICENSE_KEY. '
+        'Searched: ${searched.join(' -> ')}',
+      );
+    }
+    return createSession(
+      licenseKeyOrPath: resolved,
+      stateDir: stateDir,
+      airGapped: airGapped,
+    );
   }
 
   /// Creates a licensed session verified locally via Ed25519 `BWLIC-v2`.
@@ -169,8 +249,67 @@ class BimwarpFlutterSdk {
     }
   }
 
+  /// Opens a converted `.bwpack` + `.bwpr` directory via zero-copy mmap.
+  BimwarpPackageReader openPackage(String packageDir) {
+    final dirPtr = packageDir.toNativeUtf8();
+    final outReader = calloc<Pointer<Void>>();
+    try {
+      final rc = _pkgOpen(dirPtr, outReader);
+      if (rc != 0 || outReader.value == nullptr) {
+        throw StateError('bw_pkg_open failed with code $rc');
+      }
+      return BimwarpPackageReader._(this, outReader.value);
+    } finally {
+      calloc.free(dirPtr);
+      calloc.free(outReader);
+    }
+  }
+
   /// Zero-copy Dart view over native C-ABI vertex pointers (`O(1)`, zero allocation).
   static Float32List wrapVerticesZeroCopy(Pointer<Float> ptr, int floatCount) {
     return ptr.asTypedList(floatCount);
+  }
+}
+
+/// Memory-mapped `.bwpack` + `.bwpr` reader handle returned by [BimwarpFlutterSdk.openPackage].
+class BimwarpPackageReader {
+  final BimwarpFlutterSdk _sdk;
+  Pointer<Void> _handle;
+
+  BimwarpPackageReader._(this._sdk, this._handle);
+
+  /// Full-text search across BIM element properties using SQLite FTS5 (`bw_pkg_search_props_json`).
+  String searchPropsJson(String query, {int limit = 50}) {
+    final qPtr = query.toNativeUtf8();
+    try {
+      final res = _sdk._pkgSearchProps(_handle, qPtr, limit);
+      if (res == nullptr) return '[]';
+      try {
+        return res.toDartString();
+      } finally {
+        _sdk._stringFree(res);
+      }
+    } finally {
+      calloc.free(qPtr);
+    }
+  }
+
+  /// Fetches all property groups for a single BIM element ID as JSON (`bw_pkg_get_element_props_json`).
+  String getElementPropsJson(int elementId) {
+    final res = _sdk._pkgElementProps(_handle, elementId);
+    if (res == nullptr) return '{}';
+    try {
+      return res.toDartString();
+    } finally {
+      _sdk._stringFree(res);
+    }
+  }
+
+  /// Releases the underlying native `BwPackageReader` mmap handle (`bw_pkg_close`).
+  void close() {
+    if (_handle != nullptr) {
+      _sdk._pkgClose(_handle);
+      _handle = nullptr;
+    }
   }
 }

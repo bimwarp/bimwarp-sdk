@@ -10,9 +10,9 @@
 
 **SDK de CAD, BIM y LiDAR 100% Pure-Rust sin dependencias para Desktop, Móvil, Servidor y Web**
 
-[![Última versión](https://img.shields.io/badge/release-v1.2.2%20(Build%207)-0071e3?style=flat-square)](https://github.com/bimwarp/bimwarp-sdk/releases/latest)
+[![Última versión](https://img.shields.io/badge/release-v1.2.3%20(Build%208)-0071e3?style=flat-square)](https://github.com/bimwarp/bimwarp-sdk/releases/latest)
 [![Plataformas](https://img.shields.io/badge/platforms-9%20Native%20Targets-10b981?style=flat-square)](#descargas-del-sdk-para-9-plataformas)
-[![Bindings](https://img.shields.io/badge/bindings-14%20Languages-6366f1?style=flat-square)](#14-bindings-de-lenguajes)
+[![Bindings](https://img.shields.io/badge/bindings-20%20Languages-6366f1?style=flat-square)](#14-bindings-de-lenguajes)
 [![ABI](https://img.shields.io/badge/C--ABI-v1%20Drop--In%20Stable-0ea5e9?style=flat-square)](https://bimwarp.com/changelog?lang=es)
 [![Air-Gapped](https://img.shields.io/badge/licensing-100%25%20Air--Gapped%20Ed25519-f59e0b?style=flat-square)](https://bimwarp.com/portal?lang=es)
 
@@ -28,7 +28,7 @@
 
 Bimwarp reemplaza los pesados kits C++ de CAD y las APIs en la nube cobradas por conversión con una única biblioteca **Pure-Rust C-ABI v1** endurecida que analiza, convierte, transmite, detecta colisiones, compara y exporta **16+ formatos nativos BIM, CAD, MCAD y LiDAR** en CPUs estándar (sin licencias de software CAD anfitrión y sin dependencia de la nube).
 
-| Capacidad | Bimwarp SDK `v1.2.2` |
+| Capacidad | Bimwarp SDK `v1.2.3` |
 | :--- | :--- |
 | **Velocidad en grandes modelos** | Conversión de Navisworks y BIM de varios GB hasta **4,25x más rápida** con **~50% menos pico de RAM** |
 | **Ejecución en servidor Zero-GPU** | Funciona en CPUs estándar de Linux, Windows, macOS y contenedores con **$0 costo de GPU** |
@@ -40,15 +40,15 @@ Bimwarp reemplaza los pesados kits C++ de CAD y las APIs en la nube cobradas por
 
 ---
 
-## Instalación rápida (alias `latest` y versión fija `v1.2.2`)
+## Instalación rápida (alias `latest` y versión fija `v1.2.3`)
 
 ### 1. Instalador automático macOS / Linux / CI (verificado con SHA-256)
 ```bash
-# Sigue siempre la última versión endurecida (actualmente v1.2.2 Build 7)
+# Sigue siempre la última versión endurecida (actualmente v1.2.3 Build 8)
 curl -fsSL https://dl.bimwarp.com/sdk/latest/install.sh | bash
 
 # O fijar una versión específica
-curl -fsSL https://dl.bimwarp.com/sdk/v1.2.2/install.sh | bash
+curl -fsSL https://dl.bimwarp.com/sdk/v1.2.3/install.sh | bash
 ```
 
 ### 2. Integración Web CDN sin bundler
@@ -74,16 +74,16 @@ curl -fsSL https://dl.bimwarp.com/sdk/v1.2.2/install.sh | bash
 
 Cada paquete incluye bibliotecas nativas LTO sin símbolos internos, `include/bimwarp.h` y `include/bimwarp.hpp`, bindings de lenguajes y sumas SHA-256 verificadas ([`SHA256SUMS.txt`](https://dl.bimwarp.com/sdk/latest/SHA256SUMS.txt)).
 
-| Plataforma | Arquitectura | Tamaño | Descarga directa (`v1.2.2`) | Espejo CDN global |
+| Plataforma | Arquitectura | Tamaño | Descarga directa (`v1.2.3`) | Espejo CDN global |
 | :--- | :--- | :---: | :--- | :--- |
-| **macOS Universal** | `arm64 + x86_64` | 8,3 MB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.2/bimwarp-sdk-v1.2.2-macos-universal.tar.gz) | [dl.bimwarp.com](https://dl.bimwarp.com/sdk/v1.2.2/bimwarp-sdk-v1.2.2-macos-universal.tar.gz) |
-| **macOS Apple Silicon** | `arm64` (M1-M4) | 4,0 MB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.2/bimwarp-sdk-v1.2.2-macos-arm64.tar.gz) | [dl.bimwarp.com](https://dl.bimwarp.com/sdk/v1.2.2/bimwarp-sdk-v1.2.2-macos-arm64.tar.gz) |
-| **Windows x64** | `x86_64 MSVC` | 4,4 MB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.2/bimwarp-sdk-v1.2.2-windows-x86_64.zip) | [dl.bimwarp.com](https://dl.bimwarp.com/sdk/v1.2.2/bimwarp-sdk-v1.2.2-windows-x86_64.zip) |
-| **Windows ARM64** | `aarch64 MSVC` | 4,0 MB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.2/bimwarp-sdk-v1.2.2-windows-arm64.zip) | [dl.bimwarp.com](https://dl.bimwarp.com/sdk/v1.2.2/bimwarp-sdk-v1.2.2-windows-arm64.zip) |
-| **Linux x86_64** | `glibc 2.36+` Servidor | 4,6 MB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.2/bimwarp-sdk-v1.2.2-linux-x86_64.tar.gz) | [dl.bimwarp.com](https://dl.bimwarp.com/sdk/v1.2.2/bimwarp-sdk-v1.2.2-linux-x86_64.tar.gz) |
-| **iOS / VisionOS** | `XCFramework` (Dispositivo + Sim) | 12,4 MB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.2/bimwarp-sdk-v1.2.2-ios-xcframework.tar.gz) | [dl.bimwarp.com](https://dl.bimwarp.com/sdk/v1.2.2/bimwarp-sdk-v1.2.2-ios-xcframework.tar.gz) |
-| **Android Gradle** | `arm64-v8a + armeabi-v7a + x86_64` | 12,6 MB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.2/bimwarp-sdk-v1.2.2-android-multiabi-gradle.tar.gz) | [dl.bimwarp.com](https://dl.bimwarp.com/sdk/v1.2.2/bimwarp-sdk-v1.2.2-android-multiabi-gradle.tar.gz) |
-| **Web / Browser CDN** | ES Module + Auto-Fallback | 7,4 KB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.2/bimwarp-cdn.js) | [dl.bimwarp.com/sdk/latest](https://dl.bimwarp.com/sdk/latest/bimwarp-cdn.js) |
+| **macOS Universal** | `arm64 + x86_64` | 11,0 MB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.3/bimwarp-sdk-v1.2.3-macos-universal.tar.gz) | [dl.bimwarp.com](https://dl.bimwarp.com/sdk/v1.2.3/bimwarp-sdk-v1.2.3-macos-universal.tar.gz) |
+| **macOS Apple Silicon** | `arm64` (M1-M4) | 5,2 MB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.3/bimwarp-sdk-v1.2.3-macos-arm64.tar.gz) | [dl.bimwarp.com](https://dl.bimwarp.com/sdk/v1.2.3/bimwarp-sdk-v1.2.3-macos-arm64.tar.gz) |
+| **Windows x64** | `x86_64 MSVC` | 5,8 MB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.3/bimwarp-sdk-v1.2.3-windows-x86_64.zip) | [dl.bimwarp.com](https://dl.bimwarp.com/sdk/v1.2.3/bimwarp-sdk-v1.2.3-windows-x86_64.zip) |
+| **Windows ARM64** | `aarch64 MSVC` | 5,3 MB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.3/bimwarp-sdk-v1.2.3-windows-arm64.zip) | [dl.bimwarp.com](https://dl.bimwarp.com/sdk/v1.2.3/bimwarp-sdk-v1.2.3-windows-arm64.zip) |
+| **Linux x86_64** | `glibc 2.36+` Servidor | 6,0 MB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.3/bimwarp-sdk-v1.2.3-linux-x86_64.tar.gz) | [dl.bimwarp.com](https://dl.bimwarp.com/sdk/v1.2.3/bimwarp-sdk-v1.2.3-linux-x86_64.tar.gz) |
+| **iOS / VisionOS** | `XCFramework` (Dispositivo + Sim) | 13,0 MB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.3/bimwarp-sdk-v1.2.3-ios-xcframework.tar.gz) | [dl.bimwarp.com](https://dl.bimwarp.com/sdk/v1.2.3/bimwarp-sdk-v1.2.3-ios-xcframework.tar.gz) |
+| **Android Gradle** | `arm64-v8a + armeabi-v7a + x86_64` | 13,1 MB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.3/bimwarp-sdk-v1.2.3-android-multiabi-gradle.tar.gz) | [dl.bimwarp.com](https://dl.bimwarp.com/sdk/v1.2.3/bimwarp-sdk-v1.2.3-android-multiabi-gradle.tar.gz) |
+| **Web / Browser CDN** | ES Module + Auto-Fallback | 9,5 KB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.3/bimwarp-cdn.js) | [dl.bimwarp.com/sdk/latest](https://dl.bimwarp.com/sdk/latest/bimwarp-cdn.js) |
 
 ---
 

@@ -1,0 +1,83 @@
+// Bimwarp Commercial SDK v1.2.3 - Blood Language FFI Binding (anomalyco/blood)
+//
+// Uses Blood's native `extern service` C-ABI import with explicit `@ptr` & scalar `mut` out-params.
+// Package manifest requires `Dep { allow_ffi: true }` and `Ffi.{common, macos, linux, windows}`
+// linking `libs: ["bimwarp_sdk"]`.
+
+module bimwarp;
+
+pub const BW_SDK_ABI_VERSION: u32 = 1;
+pub const BW_EXPORT_FORMAT_BWPACK: u32 = 0;
+pub const BW_EXPORT_FORMAT_GLB: u32 = 1;
+pub const BW_EXPORT_FORMAT_OBJ: u32 = 2;
+pub const BW_EXPORT_FORMAT_STL: u32 = 3;
+pub const BW_EXPORT_FORMAT_JSON_MANIFEST: u32 = 4;
+pub const BW_EXPORT_FORMAT_PDF: u32 = 5;
+pub const BW_CONVERT_FLAG_ALL_VIEWS: u32 = 0x00000001;
+
+pub const BW_STATUS_OK: i32 = 0;
+pub const BW_STATUS_LICENSE_REQUIRED: i32 = 3;
+
+@repr(C)
+pub struct BwSessionConfigV1 {
+    pub struct_size: u32,
+    pub abi_version: u32,
+    pub max_threads: u32,
+    pub strict_air_gapped: u32,
+    pub state_dir_utf8: @ptr u8,
+    pub license_key_or_path_utf8: @ptr u8,
+    pub reserved0: u64,
+    pub reserved1: u64,
+    pub reserved2: u64,
+    pub reserved3: u64,
+}
+
+@repr(C)
+pub struct BwLicenseInfoV1 {
+    pub struct_size: u32,
+    pub abi_version: u32,
+    pub permitted: u32,
+    pub air_gapped: u32,
+    pub days_remaining: i64,
+    pub expires_at_unix: i64,
+    pub allowed_formats_mask: u64,
+    pub max_major_version: u32,
+    pub seats: u32,
+}
+
+extern service BimwarpNative {
+    fn sdk_version() -> u32 = "bw_sdk_version"
+    fn sdk_build_number() -> u32 = "bw_sdk_build_number"
+    fn sdk_abi_version() -> u32 = "bw_sdk_abi_version"
+    fn string_free(ptr: @ptr u8) -> () = "bw_string_free"
+    fn license_generate_request() -> @ptr u8 = "bw_license_generate_request"
+
+    fn session_create(
+        config: @ptr BwSessionConfigV1,
+        mut out_session: @ptr u8,
+    ) -> i32 = "bw_session_create"
+
+    fn session_destroy(session: @ptr u8) -> () = "bw_session_destroy"
+
+    fn session_license_info(
+        session: @ptr u8,
+        mut out_info: BwLicenseInfoV1,
+    ) -> i32 = "bw_session_license_info"
+
+    fn convert_file_ex(
+        session: @ptr u8,
+        input_path_utf8: @ptr u8,
+        output_path_utf8: @ptr u8,
+        export_format: u32,
+        convert_flags: u32,
+        progress_cb: @ptr u8,
+        user_data: @ptr u8,
+    ) -> i32 = "bw_convert_file_ex"
+
+    fn export_boq_file(
+        session: @ptr u8,
+        input_path_utf8: @ptr u8,
+        output_path_utf8: @ptr u8,
+        format_code: u32,
+    ) -> i32 = "bw_export_boq_file"
+}

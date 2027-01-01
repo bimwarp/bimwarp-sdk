@@ -1,4 +1,4 @@
-// Bimwarp Commercial SDK v1.2.2 - Swift (macOS / iOS / VisionOS XCFramework) Binding
+// Bimwarp Commercial SDK v1.2.3 - Swift (macOS / iOS / VisionOS XCFramework) Binding
 import Foundation
 
 public enum BimwarpExportFormat: UInt32 {
@@ -35,6 +35,65 @@ public final class BimwarpSession {
     private var handle: OpaquePointer?
     private let licenseKeyOrPath: String?
     private let airGapped: Bool
+
+    /// Firebase-style zero-config initializer for iOS, iPadOS, macOS, and visionOS apps.
+    ///
+    /// Resolves your signed `BWLIC-v2` license automatically in deterministic fallback order:
+    /// 1. Explicit `explicitKeyOrPath` argument (if supplied)
+    /// 2. App Bundle Resource `bimwarp.bwlic` (Xcode Copy Bundle Resources, like `GoogleService-Info.plist`)
+    /// 3. `Info.plist` key `BimwarpLicenseKey`
+    /// 4. `Application Support/Bimwarp/bimwarp.bwlic`
+    /// 5. Environment variable `BIMWARP_LICENSE_KEY`
+    ///
+    /// Automatically provisions `Application Support/Bimwarp/state` for anti-rollback state.
+    public static func autoInit(
+        bundle: Bundle = .main,
+        explicitKeyOrPath: String? = nil,
+        airGapped: Bool = false
+    ) throws -> BimwarpSession {
+        var searched: [String] = []
+        var resolved = explicitKeyOrPath?.trimmingCharacters(in: .whitespacesAndNewlines)
+        if resolved?.isEmpty == true { resolved = nil }
+
+        if resolved == nil {
+            searched.append("Bundle.main/bimwarp.bwlic (Xcode Copy Bundle Resources)")
+            if let path = bundle.path(forResource: "bimwarp", ofType: "bwlic") {
+                resolved = path
+            }
+        }
+        if resolved == nil {
+            searched.append("Info.plist[BimwarpLicenseKey]")
+            if let plistKey = bundle.object(forInfoDictionaryKey: "BimwarpLicenseKey") as? String,
+               !plistKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                resolved = plistKey.trimmingCharacters(in: .whitespacesAndNewlines)
+            }
+        }
+        let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first?
+            .appendingPathComponent("Bimwarp", isDirectory: true)
+        if resolved == nil, let licUrl = appSupport?.appendingPathComponent("bimwarp.bwlic") {
+            searched.append(licUrl.path)
+            if FileManager.default.fileExists(atPath: licUrl.path) {
+                resolved = licUrl.path
+            }
+        }
+        if resolved == nil {
+            searched.append("ENV[BIMWARP_LICENSE_KEY]")
+            if let envKey = ProcessInfo.processInfo.environment["BIMWARP_LICENSE_KEY"]?.trimmingCharacters(in: .whitespacesAndNewlines),
+               !envKey.isEmpty {
+                resolved = envKey
+            }
+        }
+        guard let finalLicense = resolved else {
+            let msg = "Bimwarp license not found (BW_STATUS_LICENSE_REQUIRED). Drop bimwarp.bwlic into your Xcode Copy Bundle Resources. Searched: \(searched.joined(separator: " -> "))"
+            throw NSError(domain: "BimwarpSDK", code: 3, userInfo: [NSLocalizedDescriptionKey: msg])
+        }
+        var statePath: String? = nil
+        if let stateUrl = appSupport?.appendingPathComponent("state", isDirectory: true) {
+            try? FileManager.default.createDirectory(at: stateUrl, withIntermediateDirectories: true)
+            statePath = stateUrl.path
+        }
+        return try BimwarpSession(licenseKeyOrPath: finalLicense, stateDir: statePath, airGapped: airGapped)
+    }
 
     public init(licenseKeyOrPath: String? = nil, stateDir: String? = nil, airGapped: Bool = false) throws {
         self.licenseKeyOrPath = licenseKeyOrPath

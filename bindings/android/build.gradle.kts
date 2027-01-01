@@ -42,7 +42,7 @@ publishing {
         register<MavenPublication>("release") {
             groupId = "com.bimwarp"
             artifactId = "bimwarp-sdk"
-            version = "1.2.2"
+            version = "1.2.3"
             afterEvaluate {
                 from(components["release"])
             }

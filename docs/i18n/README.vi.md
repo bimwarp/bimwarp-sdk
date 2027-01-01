@@ -10,9 +10,9 @@
 
 **Thư viện CAD, BIM & LiDAR thuần Rust 100% không phụ thuộc cho Desktop, Mobile, Server & Web**
 
-[![Phiên bản mới nhất](https://img.shields.io/badge/phi%C3%AAn%20b%E1%BA%A3n-v1.2.2%20(Build%207)-0071e3?style=flat-square)](https://github.com/bimwarp/bimwarp-sdk/releases/latest)
+[![Phiên bản mới nhất](https://img.shields.io/badge/phi%C3%AAn%20b%E1%BA%A3n-v1.2.3%20(Build%208)-0071e3?style=flat-square)](https://github.com/bimwarp/bimwarp-sdk/releases/latest)
 [![Nền tảng](https://img.shields.io/badge/n%E1%BB%81n%20t%E1%BA%A3ng-9%20Native%20Targets-10b981?style=flat-square)](#tải-sdk-cho-9-nền-tảng)
-[![Ngôn ngữ](https://img.shields.io/badge/bindings-14%20Ng%C3%B4n%20ng%E1%BB%AF-6366f1?style=flat-square)](#14-ngôn-ngữ-lập-trình)
+[![Ngôn ngữ](https://img.shields.io/badge/bindings-20%20Ng%C3%B4n%20ng%E1%BB%AF-6366f1?style=flat-square)](#14-ngôn-ngữ-lập-trình)
 [![ABI](https://img.shields.io/badge/C--ABI-v1%20Drop--In%20Stable-0ea5e9?style=flat-square)](https://bimwarp.com/changelog?lang=vi)
 [![Air-Gapped](https://img.shields.io/badge/b%E1%BA%A3n%20quy%E1%BB%81n-100%25%20Air--Gapped%20Ed25519-f59e0b?style=flat-square)](https://bimwarp.com/portal?lang=vi)
 
@@ -28,7 +28,7 @@
 
 Bimwarp thay thế các bộ thư viện C++ nặng nề và API đám mây tính phí theo tệp bằng một thư viện **thuần Rust C-ABI v1** duy nhất giúp đọc, chuyển đổi, truyền phát, dò va chạm, so sánh phiên bản và xuất khối lượng **16+ định dạng BIM, CAD, MCAD & LiDAR gốc** ngay trên CPU thường (không cần bản quyền phần mềm CAD nền và không bị khóa vào đám mây).
 
-| Năng lực | Bimwarp SDK `v1.2.2` |
+| Năng lực | Bimwarp SDK `v1.2.3` |
 | :--- | :--- |
 | **Tốc độ mô hình lớn** | Chuyển đổi Navisworks & BIM hàng gigabyte nhanh hơn tới **4,25 lần**, giảm **~50% RAM đỉnh** |
 | **Chạy Server 0 GPU** | Xử lý đa nhân thuần Rust trên CPU Linux/Windows/macOS với **$0 chi phí GPU** |
@@ -40,15 +40,15 @@ Bimwarp thay thế các bộ thư viện C++ nặng nề và API đám mây tín
 
 ---
 
-## Cài đặt nhanh (`latest` & `v1.2.2`)
+## Cài đặt nhanh (`latest` & `v1.2.3`)
 
 ### 1. Cài đặt tự động macOS / Linux / CI (Xác thực SHA-256)
 ```bash
-# Luôn tải phiên bản mới nhất đã kiểm định (hiện là v1.2.2 Build 7)
+# Luôn tải phiên bản mới nhất đã kiểm định (hiện là v1.2.3 Build 8)
 curl -fsSL https://dl.bimwarp.com/sdk/latest/install.sh | bash
 
 # Hoặc ghim cố định phiên bản
-curl -fsSL https://dl.bimwarp.com/sdk/v1.2.2/install.sh | bash
+curl -fsSL https://dl.bimwarp.com/sdk/v1.2.3/install.sh | bash
 ```
 
 ### 2. Nhúng Web CDN tức thì (Không cần Bundler)
@@ -74,16 +74,16 @@ curl -fsSL https://dl.bimwarp.com/sdk/v1.2.2/install.sh | bash
 
 Mọi gói đều kèm thư viện native LTO đã kiểm định bảo mật, header `include/bimwarp.h` / `include/bimwarp.hpp`, bindings và mã kiểm tra [`SHA256SUMS.txt`](https://dl.bimwarp.com/sdk/latest/SHA256SUMS.txt).
 
-| Nền tảng | Kiến trúc | Dung lượng | Tải từ GitHub (`v1.2.2`) | CDN toàn cầu |
+| Nền tảng | Kiến trúc | Dung lượng | Tải từ GitHub (`v1.2.3`) | CDN toàn cầu |
 | :--- | :--- | :---: | :--- | :--- |
-| **macOS Universal** | `arm64 + x86_64` | 10.8 MB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.2/bimwarp-sdk-v1.2.2-macos-universal.tar.gz) | [dl.bimwarp.com](https://dl.bimwarp.com/sdk/v1.2.2/bimwarp-sdk-v1.2.2-macos-universal.tar.gz) |
-| **macOS Apple Silicon** | `arm64` (M1-M4) | 5.1 MB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.2/bimwarp-sdk-v1.2.2-macos-arm64.tar.gz) | [dl.bimwarp.com](https://dl.bimwarp.com/sdk/v1.2.2/bimwarp-sdk-v1.2.2-macos-arm64.tar.gz) |
-| **Windows x64** | `x86_64 MSVC` | 5.7 MB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.2/bimwarp-sdk-v1.2.2-windows-x86_64.zip) | [dl.bimwarp.com](https://dl.bimwarp.com/sdk/v1.2.2/bimwarp-sdk-v1.2.2-windows-x86_64.zip) |
-| **Windows ARM64** | `aarch64 MSVC` | 5.2 MB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.2/bimwarp-sdk-v1.2.2-windows-arm64.zip) | [dl.bimwarp.com](https://dl.bimwarp.com/sdk/v1.2.2/bimwarp-sdk-v1.2.2-windows-arm64.zip) |
-| **Linux x86_64** | `glibc 2.36+` Server | 5.9 MB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.2/bimwarp-sdk-v1.2.2-linux-x86_64.tar.gz) | [dl.bimwarp.com](https://dl.bimwarp.com/sdk/v1.2.2/bimwarp-sdk-v1.2.2-linux-x86_64.tar.gz) |
-| **iOS / VisionOS** | `XCFramework` (Thiết bị + Sim) | 12.4 MB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.2/bimwarp-sdk-v1.2.2-ios-xcframework.tar.gz) | [dl.bimwarp.com](https://dl.bimwarp.com/sdk/v1.2.2/bimwarp-sdk-v1.2.2-ios-xcframework.tar.gz) |
-| **Android Gradle** | `arm64-v8a + armeabi-v7a + x86_64` | 12.8 MB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.2/bimwarp-sdk-v1.2.2-android-multiabi-gradle.tar.gz) | [dl.bimwarp.com](https://dl.bimwarp.com/sdk/v1.2.2/bimwarp-sdk-v1.2.2-android-multiabi-gradle.tar.gz) |
-| **Web / Browser CDN** | ES Module + Auto-Fallback | 7.3 KB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.2/bimwarp-cdn.js) | [dl.bimwarp.com/sdk/latest](https://dl.bimwarp.com/sdk/latest/bimwarp-cdn.js) |
+| **macOS Universal** | `arm64 + x86_64` | 11.0 MB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.3/bimwarp-sdk-v1.2.3-macos-universal.tar.gz) | [dl.bimwarp.com](https://dl.bimwarp.com/sdk/v1.2.3/bimwarp-sdk-v1.2.3-macos-universal.tar.gz) |
+| **macOS Apple Silicon** | `arm64` (M1-M4) | 5.2 MB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.3/bimwarp-sdk-v1.2.3-macos-arm64.tar.gz) | [dl.bimwarp.com](https://dl.bimwarp.com/sdk/v1.2.3/bimwarp-sdk-v1.2.3-macos-arm64.tar.gz) |
+| **Windows x64** | `x86_64 MSVC` | 5.8 MB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.3/bimwarp-sdk-v1.2.3-windows-x86_64.zip) | [dl.bimwarp.com](https://dl.bimwarp.com/sdk/v1.2.3/bimwarp-sdk-v1.2.3-windows-x86_64.zip) |
+| **Windows ARM64** | `aarch64 MSVC` | 5.3 MB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.3/bimwarp-sdk-v1.2.3-windows-arm64.zip) | [dl.bimwarp.com](https://dl.bimwarp.com/sdk/v1.2.3/bimwarp-sdk-v1.2.3-windows-arm64.zip) |
+| **Linux x86_64** | `glibc 2.36+` Server | 6.0 MB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.3/bimwarp-sdk-v1.2.3-linux-x86_64.tar.gz) | [dl.bimwarp.com](https://dl.bimwarp.com/sdk/v1.2.3/bimwarp-sdk-v1.2.3-linux-x86_64.tar.gz) |
+| **iOS / VisionOS** | `XCFramework` (Thiết bị + Sim) | 13.0 MB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.3/bimwarp-sdk-v1.2.3-ios-xcframework.tar.gz) | [dl.bimwarp.com](https://dl.bimwarp.com/sdk/v1.2.3/bimwarp-sdk-v1.2.3-ios-xcframework.tar.gz) |
+| **Android Gradle** | `arm64-v8a + armeabi-v7a + x86_64` | 13.1 MB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.3/bimwarp-sdk-v1.2.3-android-multiabi-gradle.tar.gz) | [dl.bimwarp.com](https://dl.bimwarp.com/sdk/v1.2.3/bimwarp-sdk-v1.2.3-android-multiabi-gradle.tar.gz) |
+| **Web / Browser CDN** | ES Module + Auto-Fallback | 9.5 KB | [GitHub Release](https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.3/bimwarp-cdn.js) | [dl.bimwarp.com/sdk/latest](https://dl.bimwarp.com/sdk/latest/bimwarp-cdn.js) |
 
 ---
 

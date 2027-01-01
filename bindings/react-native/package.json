@@ -1,6 +1,6 @@
 {
   "name": "@bimwarp/react-native-jsi",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Zero-Copy Hermes C++ JSI HostObject binding for Bimwarp Pure-Rust CAD & BIM SDK (zero JSON bridge overhead).",
   "main": "index.ts",
   "types": "index.ts",

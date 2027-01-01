@@ -13,6 +13,7 @@ _bw_session_license_notice_json
 _bw_session_set_locale
 _bw_convert_file
 _bw_convert_file_with_progress
+_bw_convert_file_ex
 _bw_convert_with_sink
 _bw_pkg_open
 _bw_pkg_close

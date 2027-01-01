@@ -1,5 +1,5 @@
 /* ============================================================================
- * Bimwarp Commercial Multi-Platform SDK - Public C99/C11 ABI Header (v1.2.2, Build 7)
+ * Bimwarp Commercial Multi-Platform SDK - Public C99/C11 ABI Header (v1.2.3, Build 8)
  *
  * Copyright (c) 2026 Bimwarp. All rights reserved.
  * Minimal opaque public surface: ONLY `bw_*` C-ABI entry points are exported.
@@ -33,8 +33,8 @@ extern "C" {
 #define BW_SDK_ABI_VERSION          1u
 #define BW_SDK_VERSION_MAJOR        1u
 #define BW_SDK_VERSION_MINOR        2u
-#define BW_SDK_VERSION_PATCH        2u
-#define BW_SDK_BUILD_NUMBER         7u
+#define BW_SDK_VERSION_PATCH        3u
+#define BW_SDK_BUILD_NUMBER         8u
 
 /* ---- Built-in Export Target Formats ------------------------------------- */
 #define BW_EXPORT_FORMAT_BWPACK         0u  /* Canonical .bwpack + .bwpr (default) */
@@ -42,6 +42,11 @@ extern "C" {
 #define BW_EXPORT_FORMAT_OBJ            2u  /* Wavefront .obj + .mtl               */
 #define BW_EXPORT_FORMAT_STL            3u  /* Binary IEEE-754 .stl                */
 #define BW_EXPORT_FORMAT_JSON_MANIFEST  4u  /* Scene graph & property manifest     */
+#define BW_EXPORT_FORMAT_PDF            5u  /* Multi-page 2D vector drawing (.pdf) */
+
+/* ---- Conversion Flags & Session Flags ----------------------------------- */
+#define BW_CONVERT_FLAG_ALL_VIEWS       0x00000001u  /* Full multi-view shared-index convert */
+#define BW_SESSION_FLAG_HEADLESS_CLI    0x00000001ULL /* Headless CLI/batch mode (in _reserved[0]) */
 
 /* ---- BOQ Takeoff Export Formats & Clash Grouping Modes ------------------ */
 #define BW_BOQ_FORMAT_JSON              0u  /* Structured BoqTakeoffReport .json   */
@@ -69,6 +74,7 @@ extern "C" {
 #define BW_STATUS_BINARY_TAMPERED           13
 #define BW_STATUS_STUDENT_COMMERCIAL_VIOLATION 14
 #define BW_STATUS_LICENSE_SUSPENDED         15
+#define BW_STATUS_LICENSE_APP_ID_MISMATCH   16
 #define BW_STATUS_INTERNAL_ERROR            99
 
 /* ---- Opaque Handles ----------------------------------------------------- */
@@ -260,6 +266,14 @@ BW_API int32_t  bw_convert_file_with_progress(
                     const char*        input_path_utf8,
                     const char*        output_path_utf8,
                     uint32_t           export_format,
+                    BwProgressCallback progress_cb,
+                    void*              user_data);
+BW_API int32_t  bw_convert_file_ex(
+                    const BwSession*   session,
+                    const char*        input_path_utf8,
+                    const char*        output_path_utf8,
+                    uint32_t           export_format,
+                    uint32_t           convert_flags,
                     BwProgressCallback progress_cb,
                     void*              user_data);
 BW_API int32_t  bw_convert_with_sink(

@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'bimwarp_flutter'
-  s.version          = '1.2.2'
+  s.version          = '1.2.3'
   s.summary          = 'Bimwarp Pure-Rust CAD & BIM SDK Flutter FFI Plugin'
   s.homepage         = 'https://bimwarp.com'
   s.license          = { :type => 'Commercial', :file => '../../../licenses/LICENSE-COMMERCIAL.md' }

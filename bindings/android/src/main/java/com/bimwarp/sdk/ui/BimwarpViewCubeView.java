@@ -45,6 +45,14 @@ public final class BimwarpViewCubeView extends View {
     private static final float RING_MID_R = 2.15f;
     private static final int RING_STEPS = 56;
     private static final float IDLE_ALPHA = 0.68f;
+    /** Touch travel threshold (dp) separating tap-to-snap from orbit drag. */
+    private static final float DRAG_SLOP_DP = 6f;
+    /** Fraction of view diameter claiming single-finger ViewCube touches; outside passes through. */
+    private static final float ACTIVE_HIT_RADIUS_RATIO = 0.44f;
+    /** Hit radius (dp) around planar N/E/S/W compass ring letters. */
+    private static final float CARDINAL_HIT_RADIUS_DP = 18f;
+    /** Sentinel indicating no active single-finger drag pointer. */
+    private static final int INVALID_POINTER_ID = MotionEvent.INVALID_POINTER_ID;
 
     private static final class CubeFace {
         final String label;
@@ -113,6 +121,7 @@ public final class BimwarpViewCubeView extends View {
     private float pitchRad = (float) Math.toRadians(24.0);
     private boolean pressed = false;
     private boolean dragging = false;
+    private int activePointerId = INVALID_POINTER_ID;
     private float downX, downY, prevX, prevY;
 
     public void setOrbitListener(OrbitListener l) { this.orbitListener = l; }
@@ -387,9 +396,24 @@ public final class BimwarpViewCubeView extends View {
     @Override
     public boolean onTouchEvent(MotionEvent ev) {
         int act = ev.getActionMasked();
+
+        // Never swallow multi-touch pinch-zoom/pan gestures on mobile viewports: immediately yield
+        // whenever a 2nd finger lands so the underlying 3D canvas handles pinch-zoom uninterrupted.
+        if (ev.getPointerCount() >= 2
+                || act == MotionEvent.ACTION_POINTER_DOWN
+                || act == MotionEvent.ACTION_POINTER_UP) {
+            if (pressed || dragging) {
+                pressed = false;
+                dragging = false;
+                activePointerId = INVALID_POINTER_ID;
+                invalidate();
+            }
+            return false;
+        }
+
         float cx = getWidth() * 0.5f;
         float cy = getHeight() * 0.48f;
-        float activeRadius = Math.min(getWidth(), getHeight()) * 0.44f;
+        float activeRadius = Math.min(getWidth(), getHeight()) * ACTIVE_HIT_RADIUS_RATIO;
 
         if (act == MotionEvent.ACTION_DOWN) {
             float dist = (float) Math.hypot(ev.getX() - cx, ev.getY() - cy);
@@ -397,28 +421,40 @@ public final class BimwarpViewCubeView extends View {
             if (dist > activeRadius) return false;
             pressed = true;
             dragging = false;
+            activePointerId = ev.getPointerId(0);
             downX = prevX = ev.getX();
             downY = prevY = ev.getY();
             invalidate();
             return true;
         }
         if (act == MotionEvent.ACTION_MOVE && pressed) {
-            float dx = ev.getX() - prevX;
-            float dy = ev.getY() - prevY;
-            if (!dragging && Math.hypot(ev.getX() - downX, ev.getY() - downY) > 6f * density) {
+            int ptrIdx = ev.findPointerIndex(activePointerId);
+            if (ptrIdx < 0) {
+                pressed = false;
+                dragging = false;
+                activePointerId = INVALID_POINTER_ID;
+                invalidate();
+                return false;
+            }
+            float curX = ev.getX(ptrIdx);
+            float curY = ev.getY(ptrIdx);
+            float dx = curX - prevX;
+            float dy = curY - prevY;
+            if (!dragging && Math.hypot(curX - downX, curY - downY) > DRAG_SLOP_DP * density) {
                 dragging = true;
             }
             if (dragging && orbitListener != null) {
                 orbitListener.onOrbitDelta(dx, dy);
             }
-            prevX = ev.getX();
-            prevY = ev.getY();
+            prevX = curX;
+            prevY = curY;
             return true;
         }
         if (act == MotionEvent.ACTION_UP || act == MotionEvent.ACTION_CANCEL) {
             boolean wasDrag = dragging;
             pressed = false;
             dragging = false;
+            activePointerId = INVALID_POINTER_ID;
             invalidate();
             if (act == MotionEvent.ACTION_UP && !wasDrag && listener != null) {
                 float tx = ev.getX(), ty = ev.getY();
@@ -431,7 +467,7 @@ public final class BimwarpViewCubeView extends View {
                     }
                 }
                 // 2. Cardinal N/E/S/W ring hit test
-                float hitR = 18f * density;
+                float hitR = CARDINAL_HIT_RADIUS_DP * density;
                 for (int i = 0; i < CARDINALS.length; i++) {
                     if (Math.hypot(tx - lastCardHits[i][0], ty - lastCardHits[i][1]) <= hitR) {
                         listener.onSelectPreset(CARDINALS[i].preset);
@@ -616,24 +652,28 @@ public final class BimwarpViewCubeView extends View {
             }
         }
 
+        private static final float POS_BADGE_HIT_RADIUS_DP = 15f;
+        private static final float NEG_BADGE_HIT_RADIUS_DP = 10f;
+
         @Override
         public boolean onTouchEvent(MotionEvent ev) {
-            if (presetListener == null) return false;
-            if (ev.getActionMasked() == MotionEvent.ACTION_DOWN) {
+            if (presetListener == null || ev.getPointerCount() >= 2) return false;
+            int act = ev.getActionMasked();
+            if (act == MotionEvent.ACTION_DOWN) {
                 // Only claim touch if directly on an axis badge; pass empty space straight to 3D viewport!
                 float tx = ev.getX(), ty = ev.getY();
                 for (int i = lastProjected.size() - 1; i >= 0; i--) {
                     ProjectedTip pt = lastProjected.get(i);
-                    float hitR = (pt.tip.positive ? 15f : 10f) * density;
+                    float hitR = (pt.tip.positive ? POS_BADGE_HIT_RADIUS_DP : NEG_BADGE_HIT_RADIUS_DP) * density;
                     if (Math.hypot(tx - pt.sx, ty - pt.sy) <= hitR) return true;
                 }
                 return false;
             }
-            if (ev.getActionMasked() == MotionEvent.ACTION_UP) {
+            if (act == MotionEvent.ACTION_UP) {
                 float tx = ev.getX(), ty = ev.getY();
                 for (int i = lastProjected.size() - 1; i >= 0; i--) {
                     ProjectedTip pt = lastProjected.get(i);
-                    float hitR = (pt.tip.positive ? 15f : 10f) * density;
+                    float hitR = (pt.tip.positive ? POS_BADGE_HIT_RADIUS_DP : NEG_BADGE_HIT_RADIUS_DP) * density;
                     if (Math.hypot(tx - pt.sx, ty - pt.sy) <= hitR) {
                         presetListener.onSelectPreset(pt.tip.preset);
                         return true;

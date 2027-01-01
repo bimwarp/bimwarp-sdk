@@ -15,6 +15,7 @@ EXPORTS
     bw_session_set_locale
     bw_convert_file
     bw_convert_file_with_progress
+    bw_convert_file_ex
     bw_convert_with_sink
     bw_pkg_open
     bw_pkg_close

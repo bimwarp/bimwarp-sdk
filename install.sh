@@ -3,17 +3,17 @@
 #
 # Automatic mirror failover with mandatory SHA-256 checksum verification:
 #   1. $BIMWARP_MIRROR_URL (optional air-gapped intranet mirror)
-#   2. https://dl.bimwarp.com/v1.2.2               (Primary Cloudflare R2 / Edge CDN, $0 egress)
-#   3. https://dl-direct.bimwarp.com/v1.2.2        (Direct non-Cloudflare fallback origin)
-#   4. https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.2
+#   2. https://dl.bimwarp.com/v1.2.3               (Primary Cloudflare R2 / Edge CDN, $0 egress)
+#   3. https://dl-direct.bimwarp.com/v1.2.3        (Direct non-Cloudflare fallback origin)
+#   4. https://github.com/bimwarp/bimwarp-sdk/releases/download/v1.2.3
 #
 # Usage:
-#   curl -fsSL https://dl-direct.bimwarp.com/v1.2.2/install.sh | bash
+#   curl -fsSL https://dl-direct.bimwarp.com/v1.2.3/install.sh | bash
 #   BIMWARP_TARGET=macos-arm64 BIMWARP_DEST=./bimwarp-sdk bash install.sh
 
 set -euo pipefail
 
-VERSION="${BIMWARP_VERSION:-v1.2.2}"
+VERSION="${BIMWARP_VERSION:-v1.2.3}"
 DEST="${BIMWARP_DEST:-./bimwarp-sdk}"
 
 detect_target() {
