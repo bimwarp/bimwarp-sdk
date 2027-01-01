@@ -11,12 +11,13 @@
 **Zero-dependency, 100% Pure-Rust CAD, BIM & LiDAR SDK for Desktop, Mobile, Server & Web**
 
 [![Latest Release](https://img.shields.io/badge/release-v1.2.3%20(Build%208)-0071e3?style=flat-square)](https://github.com/bimwarp/bimwarp-sdk/releases/latest)
+[![Linux RVT Quickstart CI](https://github.com/bimwarp/bimwarp-sdk/actions/workflows/linux-rvt-quickstart-ci.yml/badge.svg)](https://github.com/bimwarp/bimwarp-sdk/actions/workflows/linux-rvt-quickstart-ci.yml)
 [![Platforms](https://img.shields.io/badge/platforms-9%20Native%20Targets-10b981?style=flat-square)](#9-platform-sdk-downloads)
 [![Bindings](https://img.shields.io/badge/bindings-20%20Languages-6366f1?style=flat-square)](#20-language-bindings)
 [![ABI](https://img.shields.io/badge/C--ABI-v1%20Drop--In%20Stable-0ea5e9?style=flat-square)](https://bimwarp.com/changelog)
 [![Air-Gapped](https://img.shields.io/badge/licensing-100%25%20Air--Gapped%20Ed25519-f59e0b?style=flat-square)](https://bimwarp.com/portal)
 
-[Website](https://bimwarp.com) | [Documentation](https://bimwarp.com/docs) | [Free 3D Viewer](https://bimwarp.com/viewer) | [60-Day Free Trial](https://bimwarp.com/portal) | [AI / MCP Bridge](https://bimwarp.com/docs/mcp) | [Changelog](https://bimwarp.com/changelog)
+[Website](https://bimwarp.com) | [Pricing](https://bimwarp.com/pricing) | [Linux .RVT Quickstart (CI Verified)](examples/linux-rvt-quickstart/README.md) | [Documentation](https://bimwarp.com/docs) | [Free 3D Viewer](https://bimwarp.com/viewer) | [60-Day Free Trial](https://bimwarp.com/portal) | [AI / MCP Bridge](https://bimwarp.com/docs/mcp) | [Changelog](https://bimwarp.com/changelog)
 
 **Languages:** **English** | [Tiếng Việt](docs/i18n/README.vi.md) | [한국어](docs/i18n/README.ko.md) | [日本語](docs/i18n/README.ja.md) | [简体中文](docs/i18n/README.zh.md) | [Deutsch](docs/i18n/README.de.md) | [Français](docs/i18n/README.fr.md) | [Español](docs/i18n/README.es.md) | [Português](docs/i18n/README.pt.md) | [العربية](docs/i18n/README.ar.md)
 
@@ -35,7 +36,7 @@ Bimwarp replaces heavy legacy C++ CAD toolkits and metered cloud-conversion APIs
 | **GPU-Compressed Textures** | Built-in pure-Rust **KTX2 Basis Universal** encoder cuts viewer texture VRAM **4x-8x** with pre-baked mipmaps |
 | **Progressive Sharded Streaming** | Up to **295x smaller** slim manifests + CDN-cacheable spatial shards reopen 4 GB+ corridors in seconds |
 | **Large-Model Speed** | Up to **4.25x faster** conversion & **2x faster** Navisworks parsing with **~50% lower peak RAM** |
-| **Zero-GPU Server Execution** | Runs on standard Linux/Windows/macOS CPUs and containers with **$0 GPU cost** |
+| **CPU-Only Server Conversion** | Runs conversion & extraction on standard Linux/Windows/macOS CPUs and containers with **zero GPU servers** |
 | **Drop-In C-ABI v1** | Guaranteed binary backward compatibility across all `1.x` releases + monotonic build numbers |
 | **Custom Output Sink Hooks** | Stream meshes, PBR materials, 2D sheets & BIM properties directly into your engine or database |
 | **Compact Mobile Footprint** | iOS XCFramework in just **13.0 MB**; Android 3-ABI Gradle (**13.1 MB**) with **16 KB page alignment** |

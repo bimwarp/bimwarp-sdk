@@ -1,0 +1,44 @@
+{
+  "sdk_version": "1.2.3",
+  "abi_version": 1,
+  "scope": "read_only_parse_and_extract",
+  "writes_back_rvt": false,
+  "sample": {
+    "filename": "rstbasicsampleproject.rvt",
+    "source_url": "https://revit.downloads.autodesk.com/download/2024RVT_RTM/Docs/InProd/rstbasicsampleproject.rvt",
+    "sha256": "aab838f861e0473be1cbb00e3ec57a20bc53fc16e1cec4c5d049bb401fcc616e",
+    "size_bytes": 6574080
+  },
+  "unlicensed_check": {
+    "session_rc": 0,
+    "convert_rc": 3,
+    "convert_status": "BW_STATUS_LICENSE_REQUIRED",
+    "permitted": false
+  },
+  "conversion": {
+    "format_id": "rvt",
+    "detected_version": "Revit 2024",
+    "up_axis": "ZUp",
+    "length_unit": "Feet",
+    "document_guid": "badabcab-cff7-4b43-8935-d6520041e7ca",
+    "manifest_counts": {
+      "geometries": 164,
+      "instances": 579,
+      "sheets_2d": 5,
+      "elements": 548,
+      "materials": 179
+    },
+    "package_stats": {
+      "geometry_shards": 347,
+      "instance_count": 579,
+      "element_count": 579,
+      "pack_file_count": 1,
+      "world_bounds_min_m": [-11.938, -18.252, -7.352],
+      "world_bounds_max_m": [23.185, 6.905, 9.044]
+    },
+    "property_search": {
+      "query": "Column",
+      "min_hits": 2
+    }
+  }
+}

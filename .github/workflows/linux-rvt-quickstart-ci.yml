@@ -1,0 +1,85 @@
+name: Linux RVT Quickstart CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "examples/linux-rvt-quickstart/**"
+      - ".github/workflows/linux-rvt-quickstart-ci.yml"
+      - "SHA256SUMS.txt"
+      - "include/**"
+  pull_request:
+    paths:
+      - "examples/linux-rvt-quickstart/**"
+      - ".github/workflows/linux-rvt-quickstart-ci.yml"
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-linux-rvt-quickstart:
+    name: Ubuntu x86_64 CPU-Only .RVT Quickstart
+    runs-on: ubuntu-latest
+    env:
+      SDK_VERSION: "1.2.3"
+      SDK_ARCHIVE: "bimwarp-sdk-v1.2.3-linux-x86_64.tar.gz"
+      SAMPLE_URL: "https://revit.downloads.autodesk.com/download/2024RVT_RTM/Docs/InProd/rstbasicsampleproject.rvt"
+      SAMPLE_SHA256: "aab838f861e0473be1cbb00e3ec57a20bc53fc16e1cec4c5d049bb401fcc616e"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download and SHA-256 verify Linux x86_64 SDK binary
+        run: |
+          mkdir -p /tmp/bw-ci/sdk
+          curl -fsSL "https://github.com/bimwarp/bimwarp-sdk/releases/download/v${SDK_VERSION}/${SDK_ARCHIVE}" \
+            -o "/tmp/bw-ci/${SDK_ARCHIVE}"
+          EXPECTED_HASH="$(grep -E "  ${SDK_ARCHIVE}$" SHA256SUMS.txt | awk '{print $1}')"
+          test -n "${EXPECTED_HASH}"
+          echo "${EXPECTED_HASH}  /tmp/bw-ci/${SDK_ARCHIVE}" | sha256sum -c -
+          tar -xzf "/tmp/bw-ci/${SDK_ARCHIVE}" -C /tmp/bw-ci/sdk
+          ls -lh /tmp/bw-ci/sdk/lib/libbimwarp_sdk.so /tmp/bw-ci/sdk/include/bimwarp.h
+
+      - name: Download and SHA-256 verify official public .rvt sample
+        run: |
+          curl -fsSL "${SAMPLE_URL}" -o /tmp/bw-ci/rstbasicsampleproject.rvt
+          echo "${SAMPLE_SHA256}  /tmp/bw-ci/rstbasicsampleproject.rvt" | sha256sum -c -
+
+      - name: Verify C99 ABI header compilation and dynamic linking
+        run: |
+          gcc -std=c99 -O2 -Wall -Wextra -Werror \
+            -I/tmp/bw-ci/sdk/include \
+            examples/linux-rvt-quickstart/verify_abi.c \
+            -L/tmp/bw-ci/sdk/lib -Wl,-rpath,/tmp/bw-ci/sdk/lib -lbimwarp_sdk \
+            -o /tmp/bw-ci/verify_abi
+          /tmp/bw-ci/verify_abi
+
+      - name: Verify unlicensed error handling (BW_STATUS_LICENSE_REQUIRED)
+        run: |
+          python3 examples/linux-rvt-quickstart/quickstart.py \
+            --lib /tmp/bw-ci/sdk/lib/libbimwarp_sdk.so \
+            --input /tmp/bw-ci/rstbasicsampleproject.rvt \
+            --verify-unlicensed-only \
+            --assert-expected examples/linux-rvt-quickstart/expected-output.json
+
+      - name: Run full CPU-only Linux .rvt conversion and assert expected output
+        env:
+          BIMWARP_LICENSE_KEY: ${{ secrets.BIMWARP_CI_LICENSE_KEY }}
+          IS_UPSTREAM_MAIN: ${{ github.repository == 'bimwarp/bimwarp-sdk' && github.event_name != 'pull_request' && '1' || '0' }}
+        run: |
+          if [ -z "${BIMWARP_LICENSE_KEY}" ]; then
+            if [ "${IS_UPSTREAM_MAIN}" = "1" ]; then
+              echo "ERROR: BIMWARP_CI_LICENSE_KEY secret is missing on upstream CI!" >&2
+              exit 1
+            fi
+            echo "Fork/PR run without secret: unlicensed & C99 ABI checks passed; skipping full conversion."
+            exit 0
+          fi
+          python3 examples/linux-rvt-quickstart/quickstart.py \
+            --lib /tmp/bw-ci/sdk/lib/libbimwarp_sdk.so \
+            --input /tmp/bw-ci/rstbasicsampleproject.rvt \
+            --assert-expected examples/linux-rvt-quickstart/expected-output.json
