@@ -38,19 +38,20 @@ int main(void) {
     info.struct_size = (uint32_t)sizeof(BwLicenseInfoV1);
     info.abi_version = BW_SDK_ABI_VERSION;
     rc = bw_session_license_info(session, &info);
-    if (rc != BW_STATUS_OK) {
-        fprintf(stderr, "bw_session_license_info failed with status %d\n", rc);
+    if (rc != BW_STATUS_OK && rc != BW_STATUS_LICENSE_REQUIRED) {
+        fprintf(stderr, "bw_session_license_info returned unexpected status %d\n", rc);
         bw_session_destroy(session);
         return 1;
     }
 
     printf(
-        "C99 ABI OK: version=%u.%u.%u build=%u abi=%u permitted=%u\n",
+        "C99 ABI OK: version=%u.%u.%u build=%u abi=%u license_rc=%d permitted=%u\n",
         (ver >> 16) & 0xFFu,
         (ver >> 8) & 0xFFu,
         ver & 0xFFu,
         build,
         abi,
+        rc,
         info.permitted
     );
 
